@@ -614,7 +614,7 @@
     /* AVISO DE NOTIFICACIONES PUSH (PANEL CONDUCTOR) */
     .aviso-push{display:flex;align-items:center;gap:11px;margin:2px 0 14px;padding:12px;border-radius:16px;text-align:left;
       background:linear-gradient(135deg,rgba(254,215,0,.14),rgba(254,215,0,.07));border:1px solid rgba(254,215,0,.38);
-      box-shadow:inset 0 1px 0 var(--glass-highlight);animation:cardPop .4s ease both}
+      box-shadow:inset 0 1px 0 var(--glass-highlight);animation:cardPop .4s cubic-bezier(.2,.8,.2,1) both}
     .aviso-push-icono{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
       background:linear-gradient(135deg,var(--primary-color),var(--deep-blue));color:#fff;box-shadow:0 6px 16px rgba(254,215,0,.35);
       animation:pulseDot 2s ease-out infinite}
@@ -778,38 +778,17 @@
     body:not(.dark-mode) .ao-ruta b{background:#121212;color:#fff}
     body:not(.dark-mode) .btn-contraofertar,
     body:not(.dark-mode) .ao-contra{color:#121212;border-color:#121212!important;background:rgba(0,0,0,.06)}
-    /* CARRUSEL DE VIDEOS EN SOLICITAR VIAJE */
-    .slider-solicitar{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;max-height:min(180px,26vh);margin-bottom:12px;
-      overflow:hidden;border:1px solid var(--field-border);border-radius:16px;background:#0d0d0d;box-shadow:0 8px 20px rgba(0,0,0,.24)}
-    .slider-solicitar-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
-      background:#0d0d0d;visibility:hidden;pointer-events:none}
-    .slider-solicitar-video.actual{visibility:visible;z-index:1}
-    .slider-solicitar-video.entrada{animation:sliderSolicitarEntrada .38s cubic-bezier(.25,.7,.2,1) both}
-    .slider-solicitar-video.salida{visibility:visible;animation:sliderSolicitarSalida .38s cubic-bezier(.25,.7,.2,1) both}
-    @keyframes sliderSolicitarEntrada{from{transform:translateX(100%)}to{transform:translateX(0)}}
-    @keyframes sliderSolicitarSalida{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-    .slider-solicitar-controles{position:absolute;z-index:2;inset:auto 0 0;height:46px;pointer-events:none;
-      background:linear-gradient(transparent,rgba(0,0,0,.66))}
-    .slider-solicitar-indicadores{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);display:flex;align-items:center;gap:5px}
-    .slider-solicitar-indicadores span{width:9px;height:3px;border-radius:3px;background:rgba(255,255,255,.64);transition:width .25s,background-color .25s}
-    .slider-solicitar-indicadores span.actual{width:21px;background:#fed700}
-    .slider-solicitar-pausa{position:absolute;right:7px;bottom:6px;display:grid;place-items:center;width:34px;height:34px;
-      border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(15,15,15,.76);color:#fff;cursor:pointer;pointer-events:auto;
-      transition:background-color .2s,color .2s}
-    .slider-solicitar-pausa:hover{background:#fed700;color:#121212}
-    .slider-solicitar-pausa svg{width:13px;height:13px}
-    .slider-solicitar-pausa .slider-solicitar-reproducir,
-    .slider-solicitar-pausa[data-pausado="true"] .slider-solicitar-pausar{display:none}
-    .slider-solicitar-pausa[data-pausado="true"] .slider-solicitar-reproducir{display:block}
-    .slider-solicitar-mensaje{position:absolute;inset:0;display:none;place-items:center;padding:12px;color:#ddd;font-size:.78rem}
-    .slider-solicitar.sin-videos .slider-solicitar-video{visibility:hidden;animation:none}
-    .slider-solicitar.sin-videos .slider-solicitar-controles{display:none}
-    .slider-solicitar.sin-videos .slider-solicitar-mensaje{display:grid}
-    @media (prefers-reduced-motion:reduce){
-      .slider-solicitar-video.entrada,.slider-solicitar-video.salida{animation:none}
-      .slider-solicitar-video.salida{visibility:hidden}
-      .slider-solicitar-indicadores span,.slider-solicitar-pausa{transition:none}
-    }
+    /* Slider de videos del panel de solicitud */
+    .slider-videos{position:relative;width:100%;aspect-ratio:16/9;margin:0 0 14px;overflow:hidden;border-radius:18px;
+      background:#121212;border:1px solid rgba(254,215,0,.22);box-shadow:0 10px 24px rgba(0,0,0,.2);touch-action:pan-y}
+    .slider-videos-pista{display:flex;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+    .slider-videos-video{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:contain;background:#121212}
+    .slider-videos-puntos{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+      padding:1px 4px;border-radius:999px;background:rgba(18,18,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .slider-videos-punto{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border:0;background:transparent;cursor:pointer}
+    .slider-videos-punto::after{content:"";width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.65);transition:width .25s,background .25s}
+    .slider-videos-punto.activo::after{width:15px;background:#FED700}
+    @media (prefers-reduced-motion:reduce){.slider-videos-pista,.slider-videos-punto::after{transition:none}}
   </style>
   <script>
     (function(){
@@ -933,21 +912,18 @@
         <input type="text" id="input-destino" placeholder="¿A dónde vas?" autocomplete="off">
         <div id="sugerencias-destino" class="lista-sugerencias"></div>
       </div>
-      <section id="slider-solicitar-viaje" class="slider-solicitar" aria-label="Videos de TOPDRIVE">
-        <video class="slider-solicitar-video actual" src="https://i.imgur.com/pjYb4oj.mp4" muted playsinline preload="none" aria-label="Video 1 de 3"></video>
-        <video class="slider-solicitar-video" src="https://i.imgur.com/9RIyC83.mp4" muted playsinline preload="none" aria-label="Video 2 de 3" aria-hidden="true"></video>
-        <video class="slider-solicitar-video" src="https://i.imgur.com/L6ND9CH.mp4" muted playsinline preload="none" aria-label="Video 3 de 3" aria-hidden="true"></video>
-        <div class="slider-solicitar-controles">
-          <div class="slider-solicitar-indicadores" aria-hidden="true"><span class="actual"></span><span></span><span></span></div>
-          <button class="slider-solicitar-pausa" type="button" aria-label="Pausar videos" title="Pausar videos">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path class="slider-solicitar-pausar" d="M4 2h3v12H4zm5 0h3v12H9z"/>
-              <path class="slider-solicitar-reproducir" d="M4 2l10 6-10 6z"/>
-            </svg>
-          </button>
+      <div id="slider-videos" class="slider-videos" role="region" aria-roledescription="carrusel" aria-label="Videos TOPDRIVE">
+        <div class="slider-videos-pista">
+          <video class="slider-videos-video" src="https://i.imgur.com/pjYb4oj.mp4" muted playsinline webkit-playsinline preload="metadata" aria-label="Video TOPDRIVE 1"></video>
+          <video class="slider-videos-video" src="https://i.imgur.com/9RIyC83.mp4" muted playsinline webkit-playsinline preload="metadata" aria-label="Video TOPDRIVE 2"></video>
+          <video class="slider-videos-video" src="https://i.imgur.com/L6ND9CH.mp4" muted playsinline webkit-playsinline preload="metadata" aria-label="Video TOPDRIVE 3"></video>
         </div>
-        <p class="slider-solicitar-mensaje">Videos no disponibles</p>
-      </section>
+        <div class="slider-videos-puntos" aria-label="Seleccionar video">
+          <button type="button" class="slider-videos-punto activo" aria-label="Ver video 1" aria-pressed="true"></button>
+          <button type="button" class="slider-videos-punto" aria-label="Ver video 2" aria-pressed="false"></button>
+          <button type="button" class="slider-videos-punto" aria-label="Ver video 3" aria-pressed="false"></button>
+        </div>
+      </div>
       <p id="status-text-pasajero" class="status-text">Tu punto de partida es tu ubicación actual. También puedes tocar el mapa para marcar el destino.</p>
       <button id="btn-pedir-viaje" class="btn-main">Confirmar Puntos</button>
     </div>
@@ -1174,7 +1150,7 @@
     const ICONOS = {
       taxi_auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/><path d="M9 7V4h6v3"/></svg>',
       moto_taxi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/><path d="M6 11h4"/></svg>',
-      moto_delivery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/><rect x="2" y="5" width="7" height="6" rx="1"/><path d="M2 8h7"/></svg>',
+      moto_delivery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/><rect x="2" y="5" width="7" height="6" rx="1"/><path d="M2 8h7"/></svg>',
       taxi_carga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a1 1 0 0 0-.1-.5l-1.6-3.2a1 1 0 0 0-.9-.5H14"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
       default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'
     };
@@ -1318,7 +1294,8 @@
       {elementType:'labels.icon',stylers:[{visibility:'off'}]},
       {elementType:'labels.text.fill',stylers:[{color:'#8a8a8a'}]},
       {elementType:'labels.text.stroke',stylers:[{color:'#1d1d1d'},{weight:2}]},
-      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#2e2e2e'}]},
+      {featureType:'administrative',elementType:'geometry',stylers:[{color:'#2e2e2e'}]},
+      {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#333333'},{weight:0.6}]},
       {featureType:'administrative.land_parcel',elementType:'labels',stylers:[{visibility:'off'}]},
       {featureType:'administrative.locality',elementType:'labels.text.fill',stylers:[{color:'#a8a8a8'}]},
       {featureType:'landscape.man_made',elementType:'geometry',stylers:[{color:'#202020'}]},
@@ -3176,7 +3153,7 @@
       const h = Math.round(min / 60);
       return 'Hace ' + h + ' h';
     }
-    const SVG_DISTANCIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="2"/></svg>';
+    const SVG_DISTANCIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>';
     const SVG_RELOJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
     const SVG_RECHAZAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const SVG_CONTRAOFERTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7"/><path d="M4 10l3-3 3 3"/><path d="M17 7v10"/><path d="M14 14l3 3 3-3"/></svg>';
@@ -4077,103 +4054,74 @@
   <script>
   (function () {
     'use strict';
-    const slider = document.getElementById('slider-solicitar-viaje');
-    const videos = Array.from(slider.querySelectorAll('.slider-solicitar-video'));
-    const indicadores = slider.querySelectorAll('.slider-solicitar-indicadores span');
-    const boton = slider.querySelector('.slider-solicitar-pausa');
-    const fallidos = new Set();
-    let actual = 0, enVista = false, pausado = false, precargado = false, intento = 0;
+    const slider = document.getElementById('slider-videos');
+    if (!slider) return;
+    const pista = slider.querySelector('.slider-videos-pista');
+    const videos = Array.from(slider.querySelectorAll('.slider-videos-video'));
+    const puntos = Array.from(slider.querySelectorAll('.slider-videos-punto'));
+    let actual = 0, visible = false, esperaError = null, inicioX = null;
 
-    function pintarPausa() {
-      const texto = pausado ? 'Reproducir videos' : 'Pausar videos';
-      boton.dataset.pausado = String(pausado);
-      boton.setAttribute('aria-label', texto);
-      boton.title = texto;
-    }
-
-    function sincronizarReproduccion() {
+    function reproducir() {
+      if (!visible || document.hidden) return;
       const video = videos[actual];
-      const solicitud = ++intento;
-      if (!enVista || document.hidden || pausado || fallidos.has(actual)) {
-        video.pause();
+      if (video.error) {
+        clearTimeout(esperaError);
+        esperaError = setTimeout(() => mostrar(actual + 1), 3000);
         return;
-      }
-      if (!precargado) {
-        precargado = true;
-        videos.forEach((clip) => {
-          clip.preload = 'auto';
-          clip.load();
-        });
       }
       video.muted = true;
-      const reproduccion = video.play();
-      if (reproduccion) reproduccion.catch((error) => {
-        if (solicitud !== intento) return;
-        if (video.error || error.name === 'NotSupportedError') registrarFallo(actual);
-        else {
-          pausado = true;
-          pintarPausa();
-        }
+      try {
+        const intento = video.play();
+        if (intento && typeof intento.catch === 'function') intento.catch(() => {});
+      } catch (e) {}
+    }
+
+    function mostrar(indice) {
+      clearTimeout(esperaError);
+      videos[actual].pause();
+      actual = (indice + videos.length) % videos.length;
+      pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
+      puntos.forEach((punto, i) => {
+        punto.classList.toggle('activo', i === actual);
+        punto.setAttribute('aria-pressed', i === actual ? 'true' : 'false');
       });
+      videos.forEach((video, i) => video.setAttribute('aria-hidden', i === actual ? 'false' : 'true'));
+      try { videos[actual].currentTime = 0; } catch (e) {}
+      reproducir();
     }
 
-    function avanzar() {
-      for (let paso = 1; paso <= videos.length; paso++) {
-        const siguiente = (actual + paso) % videos.length;
-        if (fallidos.has(siguiente)) continue;
-        if (siguiente !== actual) {
-          // La salida y la entrada avanzan juntas, tambien del ultimo al primero.
-          videos.forEach((video) => video.classList.remove('salida'));
-          const anterior = videos[actual];
-          anterior.pause();
-          anterior.classList.remove('actual', 'entrada');
-          anterior.classList.add('salida');
-          anterior.setAttribute('aria-hidden', 'true');
-          indicadores[actual].classList.remove('actual');
-          actual = siguiente;
-          videos[actual].classList.add('actual', 'entrada');
-          videos[actual].removeAttribute('aria-hidden');
-          indicadores[actual].classList.add('actual');
-        }
-        if (videos[actual].currentTime > 0) videos[actual].currentTime = 0;
-        sincronizarReproduccion();
-        return;
-      }
-      slider.classList.add('sin-videos');
-      sincronizarReproduccion();
-    }
-
-    function registrarFallo(indice) {
-      if (fallidos.has(indice)) return;
-      fallidos.add(indice);
-      if (indice === actual) avanzar();
-    }
-
-    videos.forEach((video, indice) => {
-      video.addEventListener('ended', () => { if (indice === actual) avanzar(); });
-      video.addEventListener('error', () => registrarFallo(indice));
+    videos.forEach((video, i) => {
+      video.setAttribute('aria-hidden', i === actual ? 'false' : 'true');
+      video.addEventListener('ended', () => { if (i === actual) mostrar(actual + 1); });
+      video.addEventListener('error', () => { if (i === actual) reproducir(); });
     });
-    boton.addEventListener('click', () => {
-      pausado = !pausado;
-      pintarPausa();
-      sincronizarReproduccion();
+    puntos.forEach((punto, i) => punto.addEventListener('click', () => mostrar(i)));
+    slider.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('button')) inicioX = e.clientX;
     });
-    document.addEventListener('visibilitychange', sincronizarReproduccion);
+    slider.addEventListener('pointerup', (e) => {
+      if (inicioX === null) return;
+      const desplazamiento = e.clientX - inicioX;
+      inicioX = null;
+      if (Math.abs(desplazamiento) > 40) mostrar(actual + (desplazamiento < 0 ? 1 : -1));
+    });
+    slider.addEventListener('pointercancel', () => { inicioX = null; });
+    slider.addEventListener('click', (e) => { if (!e.target.closest('button')) reproducir(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimeout(esperaError);
+        videos[actual].pause();
+      } else reproducir();
+    });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entrada]) => {
-        enVista = entrada.isIntersecting;
-        sincronizarReproduccion();
-      }).observe(slider);
+      new IntersectionObserver((entradas) => {
+        visible = entradas[0].isIntersecting;
+        if (visible) reproducir();
+        else { clearTimeout(esperaError); videos[actual].pause(); }
+      }, { threshold: 0.1 }).observe(slider);
     } else {
-      const actualizarVista = () => {
-        enVista = slider.getClientRects().length > 0;
-        sincronizarReproduccion();
-      };
-      const observador = new MutationObserver(actualizarVista);
-      const opciones = { attributes:true, attributeFilter:['class'] };
-      observador.observe(slider.parentElement, opciones);
-      observador.observe(slider.closest('.ui-panel'), opciones);
-      actualizarVista();
+      visible = true;
+      reproducir();
     }
   })();
   </script>
