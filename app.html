@@ -46,7 +46,6 @@
     html,body{width:100%;height:100%;overflow:hidden;background-color:var(--bg-color);color:var(--text-color);transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
     .oculto{display:none!important}
     button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
-
     @keyframes panelIn{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
     @keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -64,7 +63,6 @@
     @keyframes tripGlow{0%,100%{box-shadow:0 0 0 0 rgba(254,215,0,0)}50%{box-shadow:0 0 0 4px rgba(254,215,0,.38),0 18px 44px rgba(254,215,0,.38)}}
     @keyframes tripSweep{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
     @keyframes radarPing{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
-
     /* ================= MAPA ================= */
     #map{position:absolute;inset:0;width:100%;height:100vh;height:100dvh;z-index:1;background:var(--bg-color)}
     .gm-style .gm-style-iw-c{background:var(--glass-bg-strong)!important;border:1px solid var(--glass-border)!important;
@@ -77,7 +75,6 @@
     .gm-style-iw-t::after{background:linear-gradient(45deg,var(--glass-bg-strong) 50%,rgba(0,0,0,0) 51%)!important}
     .gm-style .gm-style-cc{opacity:.7}
     .gmnoprint a,.gmnoprint span,.gm-style-cc{font-size:10px!important}
-
     .popup-origen{position:relative;min-width:200px;max-width:260px;padding:12px 44px 12px 14px}
     .popup-origen.sin-cambio{padding:12px 14px}
     .popup-origen-label{display:block;margin-bottom:4px;color:var(--primary-color);font-size:.62rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
@@ -86,14 +83,12 @@
     .popup-origen-change{position:absolute;right:10px;top:50%;width:28px;height:28px;transform:translateY(-50%);border:1px solid rgba(254,215,0,.45);border-radius:9px;
       background:var(--field-bg);color:var(--primary-color);font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s;display:flex;align-items:center;justify-content:center}
     .popup-origen-change:hover{background:rgba(254,215,0,.14);transform:translate(1px,-50%)}
-
     /* PERFIL HEADER */
     .perfil-superior{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;z-index:3000;width:46px;height:46px;border-radius:50%;overflow:hidden;
       border:2px solid var(--primary-color);box-shadow:0 8px 24px rgba(0,0,0,.25);background-color:var(--card-bg);cursor:pointer;transition:transform .2s,box-shadow .2s}
     .perfil-superior:hover{transform:scale(1.05)}
     .perfil-superior.activo{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 5px rgba(254,215,0,.28)}
     #foto-perfil-header{width:100%;height:100%;object-fit:cover;display:block}
-
     /* BOTÓN TEMA */
     .btn-theme-toggle{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:3000;width:46px;height:46px;border-radius:50%;
       display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--glass-bg-strong);
@@ -102,7 +97,6 @@
     .btn-theme-toggle:hover{transform:translateY(-1px);border-color:var(--primary-color);box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 6px rgba(254,215,0,.18)}
     .btn-theme-toggle svg{width:20px;height:20px;transition:transform .4s ease}
     .btn-theme-toggle:hover svg{transform:rotate(-20deg) scale(1.08)}
-
     /* BOTÓN ESTADO CONDUCTOR (ACTIVO / INACTIVO) */
     .btn-conductor-estado{position:absolute;top:calc(70px + env(safe-area-inset-top));right:16px;z-index:3000;
       padding:8px 14px 8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;cursor:pointer;
@@ -116,7 +110,6 @@
     .btn-conductor-estado.activo .estado-punto{background:#10b981;box-shadow:0 0 8px #10b981}
     .btn-conductor-estado.inactivo .estado-punto{background:#ef4444;box-shadow:0 0 8px #ef4444}
     .btn-conductor-estado:hover{transform:scale(1.05)}
-
     /* ALERTA RADAR VIAJE EN PROGRESO (CAMBIA DE COLOR SEGÚN EL ESTADO) */
     #alerta-viaje-activo{position:absolute;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
       z-index:3000;display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;cursor:pointer;
@@ -128,7 +121,6 @@
     #alerta-viaje-activo:hover{transform:translateX(-50%) scale(1.04)}
     #alerta-viaje-activo svg{width:16px;height:16px;flex-shrink:0;animation:spinRadar 3s linear infinite}
     @keyframes spinRadar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
     /* Colores dinámicos por estado del viaje */
     @keyframes radarSweepAmbar{0%{box-shadow:0 0 0 0 rgba(245,158,11,.65)}70%{box-shadow:0 0 0 14px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
     @keyframes radarSweepAzul{0%{box-shadow:0 0 0 0 rgba(254,215,0,.65)}70%{box-shadow:0 0 0 14px rgba(254,215,0,0)}100%{box-shadow:0 0 0 0 rgba(254,215,0,0)}}
@@ -139,7 +131,6 @@
       box-shadow:0 10px 28px rgba(254,215,0,.45);animation:radarSweepAzul 1.9s infinite}
     #alerta-viaje-activo.estado-encurso{background:linear-gradient(90deg,#059669,#10b981);
       box-shadow:0 10px 28px rgba(16,185,129,.45);animation:radarSweepVerde 1.7s infinite}
-
     /* CHIP USUARIO */
     #mode-selector{position:absolute;top:calc(16px + env(safe-area-inset-top));left:70px;right:78px;z-index:2000;max-width:420px;animation:fadeIn .6s ease both}
     @media (min-width:620px){#mode-selector{left:50%;right:auto;width:420px;transform:translateX(-50%)}}
@@ -150,7 +141,6 @@
     #btn-cambiar-modo::before{content:"";position:absolute;left:16px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
       background:var(--primary-color);animation:pulseDot 2s ease-out infinite}
     #btn-cambiar-modo.chip-usuario{cursor:default;color:var(--text-color);font-weight:700}
-
     /* PANELES */
     .ui-panel{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:92%;max-width:420px;
       max-height:calc(92vh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -170,7 +160,6 @@
       color:var(--primary-color);margin-bottom:6px}
     .panel-subtitle,.status-text{color:var(--muted-text);font-size:.86rem;margin-bottom:18px}
     .status-text{line-height:1.4;margin:4px 0 14px}
-
     /* BLOQUEO POR VIAJE ACTIVO (CAMBIA DE COLOR SEGÚN EL ESTADO) */
     .viaje-bloqueo-box{padding:16px;border-radius:18px;background:rgba(239,68,68,.1);border:1.5px dashed rgba(239,68,68,.4);
       margin-bottom:14px;text-align:center;transition:background .35s ease,border-color .35s ease}
@@ -205,7 +194,6 @@
       background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);color:#ef4444;font-size:.8rem;font-weight:800;letter-spacing:.06em;
       text-transform:uppercase;animation:cardPop .35s ease both}
     .viaje-cancelado-banner svg{width:15px;height:15px}
-
     /* CAMPOS */
     .input-group{position:relative;margin-bottom:12px;text-align:left}
     .input-group>input{width:100%;height:54px;padding:0 16px 0 50px;background-color:var(--field-bg);border:1px solid var(--field-border);
@@ -215,7 +203,6 @@
     .input-group>input:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(254,215,0,.22),0 0 26px rgba(254,215,0,.18)}
     #input-destino{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FED700' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cpath d='M4 22v-7'/%3E%3C/svg%3E")}
     #input-origen-modal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FED700' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
-
     /* SUGERENCIAS */
     .lista-sugerencias{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--glass-bg-strong);border:1px solid var(--glass-border);
       border-radius:14px;max-height:240px;overflow-y:auto;z-index:2000;box-shadow:0 16px 40px rgba(0,0,0,.35);text-align:left;
@@ -231,7 +218,6 @@
     .sugerencia-detalle{display:block;margin-top:3px;color:var(--muted-text);font-size:.7rem;line-height:1.25}
     .powered-google{display:flex;justify-content:flex-end;align-items:center;gap:5px;padding:6px 12px;font-size:.6rem;color:var(--muted-text);
       border-top:1px solid var(--glass-border);letter-spacing:.04em}
-
     /* BOTÓN PRINCIPAL */
     .btn-main{position:relative;width:100%;padding:15px 46px 15px 20px;border:none;border-radius:14px;color:#fff;font-size:1rem;font-weight:600;
       cursor:pointer;overflow:hidden;background:linear-gradient(90deg,#FED700 0%,#FED700 45%,#FED700 100%);
@@ -244,7 +230,6 @@
     .btn-main:hover::after{transform:translate(4px,-50%)}
     .btn-main:active{transform:translateY(0);filter:brightness(.92)}
     .btn-main:disabled{opacity:.6;cursor:not-allowed;transform:none}
-
     /* MODAL ORIGEN */
     .modal-origen{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-start;justify-content:center;padding:calc(78px + env(safe-area-inset-top)) 16px 24px;
       background:rgba(8,22,34,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fadeIn .2s ease both}
@@ -261,7 +246,6 @@
     .btn-modal-gps{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid rgba(254,215,0,.45);border-radius:10px;
       background:rgba(254,215,0,.10);color:var(--primary-color);font-size:.78rem;font-weight:700;cursor:pointer}
     .btn-modal-gps:hover{background:rgba(254,215,0,.20)}
-
     /* PANEL DE SERVICIOS */
     #panel-servicios{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);max-width:100vw;z-index:4500;
       background:linear-gradient(180deg,var(--glass-bg-strong),var(--glass-bg));border-left:1px solid var(--glass-border);
@@ -280,7 +264,6 @@
     #backdrop-servicios{position:fixed;inset:0;z-index:4400;background:rgba(8,22,34,.35);
       -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
     #backdrop-servicios.visible{opacity:1;pointer-events:auto}
-
     .servicios-cabecera{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-shrink:0}
     .servicios-titulo{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
     .servicios-titulo::before{content:"ELIGE TU SERVICIO";display:block;font-size:.62rem;font-weight:800;letter-spacing:.26em;
@@ -288,7 +271,6 @@
     .btn-cerrar-servicios{width:34px;height:34px;border-radius:12px;border:1px solid var(--field-border);background:var(--field-bg);
       color:var(--muted-text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s;flex-shrink:0}
     .btn-cerrar-servicios:hover{color:var(--primary-color);border-color:var(--primary-color);transform:rotate(90deg)}
-
     .servicios-resumen{flex-shrink:0;display:flex;flex-direction:column;gap:9px;margin:14px 0 16px;padding:14px;
       background:var(--field-bg);border:1px solid var(--field-border);border-radius:16px}
     .servicios-ruta{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;line-height:1.35}
@@ -301,12 +283,10 @@
     .servicios-meta > div{flex:1}
     .servicios-meta-label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary-color);margin-bottom:2px}
     .servicios-meta-valor{font-size:.92rem;font-weight:700}
-
     .servicios-lista{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;padding:4px 6px 4px 2px;flex:1;min-height:0;
       scrollbar-width:thin;scrollbar-color:rgba(254,215,0,.4) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
     .servicios-lista::-webkit-scrollbar{width:6px}
     .servicios-lista::-webkit-scrollbar-thumb{background:rgba(254,215,0,.3);border-radius:3px}
-
     .servicio-card{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border:1.5px solid var(--field-border);
       border-radius:18px;background:var(--field-bg);cursor:pointer;transition:all .25s cubic-bezier(.2,.8,.2,1);width:100%;
       animation:serviceCardIn .45s cubic-bezier(.2,.8,.2,1) both;opacity:0}
@@ -328,11 +308,9 @@
     .servicio-precio{flex-shrink:0;text-align:right}
     .servicio-precio-valor{font-size:1.05rem;font-weight:800;color:var(--text-color)}
     .servicio-precio-etiqueta{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary-color)}
-
     .servicios-footer{flex-shrink:0;margin-top:14px;padding-top:14px;border-top:1px solid var(--glass-border)}
     .servicios-footer .btn-main{padding:16px 46px 16px 20px}
     .servicios-leyenda{text-align:center;font-size:.72rem;color:var(--muted-text);margin-top:10px;line-height:1.35}
-
     /* CONDUCTOR */
     #ui-conductor{display:flex;flex-direction:column}
     #ui-conductor .panel-title,#ui-conductor .status-text{text-align:center}
@@ -352,7 +330,6 @@
     .tarjeta-viaje.saliendo{opacity:0;transform:translateX(-70px) scale(.94);max-height:0!important;padding-top:0;padding-bottom:0;
       margin-bottom:-12px;border-width:0;pointer-events:none;
       transition:transform .35s ease,opacity .3s ease,max-height .4s ease .1s,padding .4s ease .1s,margin .4s ease .1s,border-width .4s ease .1s}
-
     .viaje-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
     .viaje-header-izq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
     .viaje-tipo-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
@@ -365,7 +342,6 @@
     .viaje-precio-badge small{font-size:.6rem;font-weight:700;color:var(--primary-color);letter-spacing:.08em;display:block}
     .viaje-hace{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font-size:.66rem;font-weight:700;color:var(--muted-text)}
     .viaje-hace .live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulseGreen 2s infinite}
-
     .viaje-ruta{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
     .viaje-punto{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;line-height:1.3}
     .viaje-punto-dot{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -375,14 +351,12 @@
     .viaje-punto-text{flex:1;min-width:0;font-weight:700;color:var(--text-color);padding-top:2px;word-break:break-word}
     .viaje-punto-sub{display:block;font-size:.68rem;font-weight:500;color:var(--muted-text);margin-top:2px}
     .viaje-linea-conector{width:2px;height:9px;background:linear-gradient(180deg,var(--primary-color),var(--deep-blue));margin-left:10px;border-radius:1px;opacity:.5}
-
     /* RECUADRO TIEMPO Y DISTANCIA EN TARJETA CONDUCTOR */
     .viaje-metricas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px;margin-bottom:12px;
       border-radius:12px;background:rgba(254,215,0,.08);border:1px solid rgba(254,215,0,.18)}
     .viaje-metrica-item{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;color:var(--text-color)}
     .viaje-metrica-item svg{width:14px;height:14px;color:var(--primary-color);flex-shrink:0}
     .viaje-metrica-sub{display:block;font-size:.6rem;font-weight:500;color:var(--muted-text)}
-
     /* TARJETA DEL PASAJERO QUE SOLICITA (VISTA CONDUCTOR) */
     .viaje-pasajero{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:11px 12px;border-radius:16px;
       background:linear-gradient(135deg,rgba(254,215,0,.12),rgba(254,215,0,.06));border:1px solid rgba(254,215,0,.28);
@@ -410,7 +384,6 @@
     .vp-skeleton{width:48px;height:48px;border-radius:50%;background:linear-gradient(90deg,rgba(254,215,0,.14),rgba(254,215,0,.28),rgba(254,215,0,.14));
       background-size:200% 100%;animation:vpShimmer 1.2s linear infinite}
     @keyframes vpShimmer{0%{background-position:0% 0}100%{background-position:-200% 0}}
-
     .viaje-footer{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:4px}
     .viaje-cta{width:100%}
     .viaje-cta .btn-main{padding:12px 36px 12px 16px;font-size:.88rem;border-radius:12px;width:100%}
@@ -420,7 +393,6 @@
     .btn-rechazar svg{width:14px;height:14px}
     .btn-rechazar:hover{background:rgba(239,68,68,.16);transform:translateY(-1px);border-color:#ef4444}
     .btn-rechazar:active{transform:translateY(0)}
-
     .conductor-inactivo-card{padding:26px 18px;border-radius:18px;background:var(--field-bg);
       border:1.5px dashed rgba(239,68,68,.4);text-align:center;animation:cardPop .4s ease both}
     .conductor-inactivo-icono{width:50px;height:50px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -428,18 +400,15 @@
     .conductor-inactivo-icono svg{width:24px;height:24px}
     .conductor-inactivo-tit{font-size:.95rem;font-weight:800;color:#ef4444;margin-bottom:4px}
     .conductor-inactivo-sub{font-size:.78rem;color:var(--muted-text);line-height:1.45}
-
     .comercio-info{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--field-bg);border:1px dashed rgba(254,215,0,.5);
       color:var(--muted-text);font-size:.78rem;line-height:1.45;text-align:left}
     .comercio-info b{color:var(--primary-color)}
-
     .loading-pulse{display:inline-flex;align-items:center;gap:4px}
     .loading-pulse span{width:6px;height:6px;border-radius:50%;background:var(--primary-color);animation:pulseDot 1.4s ease-out infinite}
     .loading-pulse span:nth-child(2){animation-delay:.2s}
     .loading-pulse span:nth-child(3){animation-delay:.4s}
     .cargando{padding:22px;text-align:center;color:var(--muted-text);font-size:.85rem}
     .cargando .loading-pulse{justify-content:center;margin-bottom:10px}
-
     /* Toast */
     #toast{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-20px);z-index:9000;
       padding:12px 20px;border-radius:14px;background:var(--glass-bg-strong);border:1px solid var(--glass-border);
@@ -449,7 +418,6 @@
     #toast.visible{opacity:1;transform:translate(-50%,0)}
     #toast .toast-icon{width:24px;height:24px;flex-shrink:0;border-radius:50%;background:var(--primary-color);color:#fff;
       display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
-
     /* MENÚ FLOTANTE DEL PERFIL */
     @keyframes menuItemIn{from{opacity:0;transform:translate(-16px,-18px) scale(.55)}to{opacity:1;transform:translate(0,0) scale(1)}}
     #menu-perfil{position:absolute;top:calc(68px + env(safe-area-inset-top));left:14px;z-index:3100;
@@ -467,12 +435,28 @@
     #menu-perfil .menu-perfil-item:nth-child(3){animation-delay:.10s}
     #menu-perfil .menu-perfil-item:nth-child(4){animation-delay:.14s}
     #menu-perfil .menu-perfil-item:nth-child(5){animation-delay:.18s}
+    #menu-perfil .menu-perfil-item:nth-child(6){animation-delay:.22s}
     .menu-perfil-item:hover{transform:translateX(3px);border-color:var(--primary-color);
       box-shadow:0 10px 26px rgba(254,215,0,.28),0 0 0 3px rgba(254,215,0,.12)}
     .menu-perfil-item:active{transform:scale(.97)}
     .menu-perfil-item .mi-ico{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
       background:linear-gradient(135deg,var(--primary-color),var(--deep-blue));color:#fff}
     .menu-perfil-item .mi-ico svg{width:12px;height:12px}
+    .menu-perfil-item .mi-chevron{width:13px;height:13px;margin-left:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1);opacity:.8}
+    .menu-perfil-item[aria-expanded="true"] .mi-chevron{transform:rotate(180deg)}
+    /* SUBMENÚ SERVICIOS TOPDRIVE */
+    @keyframes submenuItemIn{from{opacity:0;transform:translate(-14px,-8px) scale(.92)}to{opacity:1;transform:translate(0,0) scale(1)}}
+    .submenu-servicios{display:grid;grid-template-rows:0fr;opacity:0;padding-left:16px;margin-top:-7px;pointer-events:none;
+      transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .24s ease,margin-top .28s ease}
+    .submenu-servicios.abierto{grid-template-rows:1fr;opacity:1;margin-top:0;pointer-events:auto}
+    .submenu-servicios-inner{overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:2px 2px 4px 0}
+    .submenu-servicios-inner .menu-perfil-item{opacity:0;animation:none}
+    .submenu-servicios.abierto .submenu-servicios-inner .menu-perfil-item{animation:submenuItemIn .32s cubic-bezier(.2,.9,.25,1.15) both}
+    .submenu-servicios.abierto .submenu-servicios-inner .menu-perfil-item:nth-child(1){animation-delay:.04s}
+    .submenu-servicios.abierto .submenu-servicios-inner .menu-perfil-item:nth-child(2){animation-delay:.10s}
+    .submenu-servicios.abierto .submenu-servicios-inner .menu-perfil-item:nth-child(3){animation-delay:.16s}
+    .submenu-servicios .menu-perfil-item.submenu-servicio-item{border-color:rgba(254,215,0,.38);font-size:.7rem;padding:7px 14px 7px 9px}
+    body:not(.dark-mode) .submenu-servicios .menu-perfil-item.submenu-servicio-item{border-color:rgba(0,0,0,.18)}
     .menu-perfil-item.peligro .mi-ico{background:linear-gradient(135deg,#e05a5a,#a32626)}
     .menu-perfil-item.peligro:hover{border-color:#e05a5a;box-shadow:0 10px 26px rgba(224,90,90,.25),0 0 0 3px rgba(224,90,90,.12)}
     .menu-perfil-item.resaltado{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08)}
@@ -484,7 +468,6 @@
     .menu-perfil-item.resaltado.estado-aceptado .mi-ico{background:linear-gradient(135deg,#FED700,#FED700)}
     .menu-perfil-item.resaltado.estado-encurso{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.10)}
     .menu-perfil-item.resaltado.estado-encurso .mi-ico{background:linear-gradient(135deg,#059669,#10b981)}
-
     /* MODALES GENÉRICOS */
     .modal-bikar{position:fixed;inset:0;z-index:5500;display:flex;align-items:center;justify-content:center;
       padding:calc(70px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
@@ -504,7 +487,6 @@
     .modal-bikar-scroll::-webkit-scrollbar-thumb{background:rgba(254,215,0,.3);border-radius:3px}
     .modal-kicker{display:block;font-size:.6rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--primary-color);margin-bottom:4px}
     .modal-titulo{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
-
     /* MODAL AYUDA (IFRAME) */
     .modal-ayuda-dialog{width:min(100%,720px);height:min(86vh,800px);padding:16px 14px 14px}
     .ayuda-iframe-container{width:100%;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--field-border);
@@ -512,7 +494,30 @@
     .ayuda-iframe{width:100%;height:100%;border:none;display:block}
     .ayuda-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--card-bg);
       z-index:2;color:var(--muted-text);font-size:.85rem;font-weight:600;transition:opacity .3s}
-
+    /* MODAL VIDEO SERVICIOS TOPDRIVE */
+    #modal-video-servicio{z-index:6000;background:rgba(6,8,12,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    .modal-video-dialog{width:min(96vw,560px);padding:16px 16px 16px;border-radius:26px;
+      border:1.5px solid rgba(254,215,0,.45);
+      box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(254,215,0,.18),inset 0 1px 0 rgba(255,255,255,.16);
+      background:linear-gradient(165deg,rgba(26,26,26,.96),rgba(14,14,14,.98));color:#f8f9fa}
+    body:not(.dark-mode) .modal-video-dialog{background:linear-gradient(165deg,#FED700,#f0c800);border-color:rgba(18,18,18,.22);color:#121212;
+      box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+    .modal-video-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-right:42px}
+    .modal-video-dialog .modal-kicker{color:#FED700}
+    body:not(.dark-mode) .modal-video-dialog .modal-kicker{color:#121212;opacity:.85}
+    .modal-video-dialog .modal-titulo{font-size:1.18rem;font-weight:900;letter-spacing:.02em;margin:0}
+    .modal-video-cerrar{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;z-index:5;
+      border:1.5px solid rgba(254,215,0,.55);background:rgba(0,0,0,.55);color:#FED700;cursor:pointer;font-size:1.15rem;font-weight:700;line-height:1;
+      display:flex;align-items:center;justify-content:center;transition:transform .22s,background .2s,color .2s,border-color .2s}
+    .modal-video-cerrar:hover{background:#FED700;color:#121212;border-color:#FED700;transform:rotate(90deg) scale(1.06)}
+    body:not(.dark-mode) .modal-video-cerrar{background:#121212;color:#FED700;border-color:#121212}
+    body:not(.dark-mode) .modal-video-cerrar:hover{background:#ffffff;color:#121212;border-color:#ffffff}
+    .video-marco{position:relative;width:100%;max-height:74vh;border-radius:18px;overflow:hidden;background:#000000;
+      border:1px solid rgba(254,215,0,.28);box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;min-height:220px}
+    .video-reproductor{display:block;width:100%;max-height:74vh;object-fit:contain;background:#000000;outline:none}
+    .video-cargando{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      background:rgba(0,0,0,.82);color:#f8f9fa;font-size:.82rem;font-weight:600;z-index:2;transition:opacity .25s}
+    .video-cargando.oculto{display:none!important}
     /* PERFIL */
     .perfil-hero{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
     .perfil-hero-foto{width:74px;height:74px;border-radius:24px;object-fit:cover;flex-shrink:0;background:var(--field-bg);
@@ -534,7 +539,6 @@
       color:var(--primary-color);background:rgba(254,215,0,.12);border:1px solid rgba(254,215,0,.45);transition:all .2s}
     .btn-mini:hover{background:rgba(254,215,0,.22);transform:translateY(-1px)}
     .btn-mini svg{width:14px;height:14px}
-
     /* MI VEHÍCULO */
     .vehiculo-foto-principal{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;
       border:1px solid var(--field-border);background:var(--field-bg);box-shadow:0 12px 30px rgba(254,215,0,.22);
@@ -546,7 +550,6 @@
     .vehiculo-galeria img.activa{border-color:var(--primary-color)}
     .vehiculo-sin-foto{padding:26px 14px;text-align:center;border-radius:18px;background:var(--field-bg);border:1.5px dashed var(--field-border);
       color:var(--muted-text);font-size:.8rem}
-
     /* HISTORIAL */
     .historial-tabs{display:flex;gap:8px;margin:12px 0 10px;flex-shrink:0}
     .historial-tab{flex:1;padding:9px 10px;border-radius:12px;cursor:pointer;font-size:.76rem;font-weight:700;
@@ -583,7 +586,6 @@
     .estado-chip.aceptado,.estado-chip.en_camino{color:#10b981;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12)}
     .estado-chip.finalizado,.estado-chip.completado{color:var(--primary-color);border-color:rgba(254,215,0,.45);background:rgba(254,215,0,.12)}
     .estado-chip.cancelado{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12)}
-
     .pagos-resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
     .pago-kpi{padding:12px 10px;border-radius:16px;text-align:center;background:var(--field-bg);border:1px solid var(--field-border);
       animation:cardPop .38s cubic-bezier(.2,.8,.2,1) both}
@@ -595,7 +597,6 @@
     .pago-fila-tit{font-size:.8rem;font-weight:700;color:var(--text-color)}
     .pago-fila-sub{font-size:.67rem;color:var(--muted-text);margin-top:2px}
     .pago-fila-valor{font-size:.92rem;font-weight:800;color:var(--primary-color);white-space:nowrap}
-
     /* CONFIRMACIÓN */
     .modal-bikar.confirmar-capa{z-index:8000;align-items:center}
     .confirmar-dialog{width:min(100%,340px);text-align:center;padding:24px 20px 18px}
@@ -610,7 +611,6 @@
     .btn-conf-cancelar:hover{border-color:var(--primary-color);color:var(--primary-color)}
     .btn-conf-aceptar{color:#fff;border:none;background:linear-gradient(90deg,#a32626,#e05a5a);box-shadow:0 10px 24px rgba(224,90,90,.32)}
     .btn-conf-aceptar:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(224,90,90,.4)}
-
     /* AVISO DE NOTIFICACIONES PUSH (PANEL CONDUCTOR) */
     .aviso-push{display:flex;align-items:center;gap:11px;margin:2px 0 14px;padding:12px;border-radius:16px;text-align:left;
       background:linear-gradient(135deg,rgba(254,215,0,.14),rgba(254,215,0,.07));border:1px solid rgba(254,215,0,.38);
@@ -626,7 +626,6 @@
     .aviso-push.alerta .aviso-push-icono{background:linear-gradient(135deg,#ef4444,#a32626);animation:none}
     .aviso-push .btn-mini{flex-shrink:0}
     .aviso-push .btn-mini:disabled{opacity:.6;cursor:not-allowed;transform:none}
-
     /* ================= MODO CLARO: contenedores amarillos, textos blancos ================= */
     /* (Solo aplica cuando NO está activo el modo oscuro; el modo oscuro no cambia) */
     body:not(.dark-mode){
@@ -654,13 +653,11 @@
     body:not(.dark-mode) .servicio-card:hover,
     body:not(.dark-mode) .tarjeta-viaje:hover,
     body:not(.dark-mode) .historial-card:hover{border-color:#121212;box-shadow:0 12px 28px rgba(0,0,0,.18)}
-
     /* Campo «¿A dónde vas?»: texto e icono en negro */
     body:not(.dark-mode) #input-destino{color:#000;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/%3E%3Cpath d='M4 22v-7'/%3E%3C/svg%3E")}
     body:not(.dark-mode) #input-destino::placeholder{color:#000;opacity:1}
     body:not(.dark-mode) .input-group>input:focus{border-color:#121212;box-shadow:0 0 0 3px rgba(0,0,0,.15)}
-
     /* Alerta «Activa los avisos»: fondo rojo con texto blanco */
     body:not(.dark-mode) .aviso-push,
     body:not(.dark-mode) .aviso-push.alerta{background:linear-gradient(135deg,#ef4444,#c62828);border-color:#b71c1c;box-shadow:0 10px 24px rgba(198,40,40,.32)}
@@ -669,7 +666,6 @@
     body:not(.dark-mode) .aviso-push .aviso-push-icono{background:rgba(255,255,255,.18);color:#fff;box-shadow:none;animation:none}
     body:not(.dark-mode) .aviso-push .btn-mini{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.75)}
     body:not(.dark-mode) .aviso-push .btn-mini:hover{background:rgba(255,255,255,.28)}
-
     /* ================= OFERTAS Y CONTRAOFERTAS (ESTILO INDRIVER) ================= */
     @keyframes ofertaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
     @keyframes ofertaBarra{from{transform:scaleX(1)}to{transform:scaleX(0)}}
@@ -701,7 +697,6 @@
     .oferta-nivel{margin-top:8px;font-size:.7rem;font-weight:700;line-height:1.35}
     .oferta-nivel.bajo{color:#f59e0b}
     .oferta-nivel.justo,.oferta-nivel.alto{color:#10b981}
-
     .viaje-oferta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:10px 12px;border-radius:14px;
       background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.4)}
     .viaje-oferta.baja{background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(245,158,11,.05));border-color:rgba(245,158,11,.45)}
@@ -723,7 +718,6 @@
     .contraoferta-estado.rechazada{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.5)}
     .contraoferta-estado .loading-pulse{flex-shrink:0}
     .contraoferta-estado .loading-pulse span{width:5px;height:5px}
-
     #alerta-oferta{position:fixed;top:calc(118px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:4200;width:min(92vw,400px);
       padding:14px 14px 16px;border-radius:20px;background:var(--glass-bg-strong);border:1.5px solid #10b981;color:var(--text-color);text-align:left;
       box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 0 4px rgba(16,185,129,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
@@ -744,7 +738,6 @@
     .ao-aceptar{background:linear-gradient(90deg,#059669,#10b981);color:#fff;box-shadow:0 8px 20px rgba(16,185,129,.35)}
     .ao-contra{background:rgba(254,215,0,.14);color:var(--primary-color);border:1px solid rgba(254,215,0,.5)!important}
     .alerta-oferta-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#10b981;transform-origin:left;animation:ofertaBarra linear forwards}
-
     .nego-box{margin-bottom:14px;padding:14px;border-radius:18px;background:var(--field-bg);border:1px solid var(--field-border);text-align:left;animation:cardPop .35s ease both}
     .nego-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
     .nego-tit{font-size:.9rem;font-weight:800;color:var(--text-color)}
@@ -774,7 +767,6 @@
       color:#121212;background:var(--primary-color);box-shadow:0 8px 20px rgba(254,215,0,.3);transition:transform .2s,opacity .2s}
     .btn-reofertar:hover{transform:translateY(-1px)}
     .btn-reofertar:disabled{opacity:.55;cursor:not-allowed;transform:none}
-
     body:not(.dark-mode) .oferta-chip.activo{background:#121212;color:#fff;border-color:#121212}
     body:not(.dark-mode) .oferta-nivel,
     body:not(.dark-mode) .viaje-oferta-lbl,
@@ -803,7 +795,6 @@
   <div id="perfil-superior" class="perfil-superior oculto" title="Toca para ver tu menú">
     <img id="foto-perfil-header" src="" alt="Foto de Perfil">
   </div>
-
   <nav id="menu-perfil" class="oculto" aria-label="Menú de usuario">
     <button type="button" class="menu-perfil-item resaltado oculto" id="menu-item-mis-viajes">
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
@@ -817,6 +808,27 @@
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <span class="mi-txt">Historial de servicios</span>
     </button>
+    <button type="button" class="menu-perfil-item oculto" id="menu-item-servicios-topdrive" aria-expanded="false" aria-controls="submenu-servicios-topdrive">
+      <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span class="mi-txt">Servicios TOPDRIVE</span>
+      <svg class="mi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div id="submenu-servicios-topdrive" class="submenu-servicios oculto" aria-hidden="true">
+      <div class="submenu-servicios-inner">
+        <button type="button" class="menu-perfil-item submenu-servicio-item" data-video="https://i.imgur.com/paDjvoy.mp4" data-titulo="TOPDRIVE TAXI">
+          <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/><path d="M9 7V4h6v3"/></svg></span>
+          <span class="mi-txt">TOPDRIVE TAXI</span>
+        </button>
+        <button type="button" class="menu-perfil-item submenu-servicio-item" data-video="https://i.imgur.com/9GZfGcy.mp4" data-titulo="TOPDRIVE PETS">
+          <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+          <span class="mi-txt">TOPDRIVE PETS</span>
+        </button>
+        <button type="button" class="menu-perfil-item submenu-servicio-item" data-video="https://i.imgur.com/RtyEKNW.mp4" data-titulo="TOPDRIVE ENVIOS">
+          <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+          <span class="mi-txt">TOPDRIVE ENVIOS</span>
+        </button>
+      </div>
+    </div>
     <button type="button" class="menu-perfil-item" id="menu-item-ayuda">
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
       <span class="mi-txt">Ayuda TOPDRIVE</span>
@@ -826,7 +838,6 @@
       <span class="mi-txt">Cerrar sesión</span>
     </button>
   </nav>
-
   <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
     <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -836,13 +847,11 @@
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
     </svg>
   </button>
-
   <!-- BOTÓN ESTADO CONDUCTOR: ACTIVO (VERDE) / INACTIVO (ROJO) -->
   <button id="btn-conductor-estado" class="btn-conductor-estado activo oculto" title="Cambiar disponibilidad" type="button">
     <span class="estado-punto"></span>
     <span id="texto-conductor-estado">Activo</span>
   </button>
-
   <!-- ALERTA RADAR DE VIAJE EN PROGRESO -->
   <a id="alerta-viaje-activo" class="oculto" href="viaje.html">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -851,16 +860,12 @@
     </svg>
     <span id="txt-alerta-viaje">Viaje en curso · Toca para ver</span>
   </a>
-
   <!-- ALERTA EN VIVO DE OFERTAS (CONDUCTOR) -->
   <div id="alerta-oferta" class="oculto" role="alert" aria-live="assertive"></div>
-
   <div id="mode-selector">
     <button id="btn-cambiar-modo" class="btn-secondary chip-usuario" type="button">TOPDRIVE</button>
   </div>
-
   <div id="map"></div>
-
   <!-- PANEL PASAJERO -->
   <div id="ui-pasajero" class="ui-panel oculto">
     <!-- AVISO: ACTIVAR NOTIFICACIONES PUSH (PASAJERO) -->
@@ -874,7 +879,6 @@
       </div>
       <button type="button" class="btn-mini oculto" id="btn-activar-push-pasajero">Activar</button>
     </div>
-
     <div id="bloqueo-viaje-activo" class="viaje-bloqueo-box oculto">
       <div class="viaje-bloqueo-tit">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -889,10 +893,8 @@
         </button>
       </div>
     </div>
-
     <!-- NEGOCIACIÓN DE TARIFA EN VIVO (PASAJERO: CONTRAOFERTAS DE LOS CONDUCTORES) -->
     <div id="negociacion-pasajero" class="oculto"></div>
-
     <div id="seccion-solicitar-pasajero">
       <h3 class="panel-title">Solicitar Viaje</h3>
       <div class="input-group">
@@ -903,12 +905,10 @@
       <button id="btn-pedir-viaje" class="btn-main">Confirmar Puntos</button>
     </div>
   </div>
-
   <!-- PANEL CONDUCTOR -->
   <div id="ui-conductor" class="ui-panel oculto">
     <h3 class="panel-title">Viajes Solicitados</h3>
     <p id="status-text-conductor" class="status-text">Buscando solicitudes de tu categoría...</p>
-
     <!-- AVISO: ACTIVAR NOTIFICACIONES PUSH (SOLO CONDUCTOR) -->
     <div id="aviso-push" class="aviso-push oculto" role="status">
       <div class="aviso-push-icono">
@@ -920,10 +920,8 @@
       </div>
       <button type="button" class="btn-mini oculto" id="btn-activar-push">Activar</button>
     </div>
-
     <div id="contenedor-solicitudes"></div>
   </div>
-
   <!-- MODAL CAMBIAR ORIGEN (SOLO PASAJERO) -->
   <div id="modal-origen" class="modal-origen oculto" role="dialog" aria-modal="true" aria-labelledby="modal-origen-titulo">
     <div class="modal-origen-dialog">
@@ -945,16 +943,13 @@
       </div>
     </div>
   </div>
-
   <div id="backdrop-servicios"></div>
-
   <!-- ASIDE SERVICIOS DISPONIBLES (PASAJERO) -->
   <aside id="panel-servicios" aria-hidden="true">
     <div class="servicios-cabecera">
       <div><h2 class="servicios-titulo">Servicios disponibles</h2></div>
       <button id="btn-cerrar-servicios" class="btn-cerrar-servicios" type="button" aria-label="Cerrar">×</button>
     </div>
-
     <div class="servicios-resumen">
       <div class="servicios-ruta">
         <div class="punto origen">A</div>
@@ -969,9 +964,7 @@
         <div><span class="servicios-meta-label">Duración</span><span class="servicios-meta-valor" id="resumen-duracion">— min</span></div>
       </div>
     </div>
-
     <div id="servicios-lista" class="servicios-lista"></div>
-
     <div class="servicios-footer">
       <!-- OFERTA DEL PASAJERO (ESTILO INDRIVER) -->
       <div id="oferta-pasajero-box" class="oferta-box oculto"></div>
@@ -979,7 +972,6 @@
       <p class="servicios-leyenda">Solo se muestran los servicios que cuentan con conductores activos en este momento.</p>
     </div>
   </aside>
-
   <!-- MODAL PERFIL -->
   <div id="modal-perfil" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="perfil-titulo">
     <div class="modal-bikar-dialog">
@@ -1013,7 +1005,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL MI VEHÍCULO (CONDUCTOR) -->
   <div id="modal-vehiculo" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="vehiculo-titulo">
     <div class="modal-bikar-dialog">
@@ -1027,19 +1018,16 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL HISTORIAL / PAGOS -->
   <div id="modal-historial" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="historial-titulo">
     <div class="modal-bikar-dialog" style="height:min(660px,100%)">
       <button type="button" class="modal-bikar-cerrar" id="cerrar-modal-historial" aria-label="Cerrar">×</button>
       <span class="modal-kicker">TOPDRIVE · Actividad</span>
       <h2 class="modal-titulo" id="historial-titulo">Historial de servicios</h2>
-
       <div class="historial-tabs">
         <button type="button" class="historial-tab activo" id="tab-servicios">Servicios</button>
         <button type="button" class="historial-tab" id="tab-pagos">Mis pagos</button>
       </div>
-
       <div class="historial-barra">
         <select id="filtro-periodo" class="historial-select" aria-label="Filtrar por periodo">
           <option value="hoy">Hoy</option>
@@ -1052,11 +1040,28 @@
           Descargar
         </button>
       </div>
-
       <div class="modal-bikar-scroll" id="historial-contenido" style="flex:1;min-height:0"></div>
     </div>
   </div>
-
+  <!-- MODAL VIDEO SERVICIOS TOPDRIVE -->
+  <div id="modal-video-servicio" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="video-servicio-titulo">
+    <div class="modal-bikar-dialog modal-video-dialog">
+      <button type="button" class="modal-video-cerrar" id="cerrar-modal-video-servicio" aria-label="Cerrar video">×</button>
+      <div class="modal-video-header">
+        <div>
+          <span class="modal-kicker">Servicios TOPDRIVE</span>
+          <h2 class="modal-titulo" id="video-servicio-titulo">TOPDRIVE</h2>
+        </div>
+      </div>
+      <div class="video-marco">
+        <div id="video-servicio-loader" class="video-cargando">
+          <div class="loading-pulse"><span></span><span></span><span></span></div>
+          <span>Cargando video…</span>
+        </div>
+        <video id="video-servicio-player" class="video-reproductor" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
   <!-- MODAL AYUDA TOPDRIVE -->
   <div id="modal-ayuda" class="modal-bikar oculto" role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo">
     <div class="modal-bikar-dialog modal-ayuda-dialog">
@@ -1072,7 +1077,6 @@
       </div>
     </div>
   </div>
-
   <!-- CONFIRMACIÓN PROPIA -->
   <div id="modal-confirmar" class="modal-bikar confirmar-capa oculto" role="alertdialog" aria-modal="true" aria-labelledby="confirmar-titulo">
     <div class="modal-bikar-dialog confirmar-dialog">
@@ -1087,28 +1091,22 @@
       </div>
     </div>
   </div>
-
   <div id="toast"><span class="toast-icon">✓</span><span id="toast-text"></span></div>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
   (function () {
     'use strict';
-
     /* ============================ CONFIG ============================ */
     const GOOGLE_MAPS_API_KEY = "AIzaSyAjIECrPNcpw4rEJhsPqqa1zxv-qYGOgRM";
     const SUPABASE_URL = "https://qwxegdvvcsmwemyrzvis.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3eGVnZHZ2Y3Ntd2VteXJ6dmlzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwMDQ4ODQsImV4cCI6MjEwNjU4MDg4NH0.Xc--jnccpdXJtFPzI28QGv8t29P030ghRrWK0QU5NT0";
     const db = (window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null);
-
     const URL_AYUDA = "https://whitecarappcelphone-sys.github.io/AYUDA-BIKAR/";
-
     /* ---- Notificaciones push (Web Push) ----
        1) Genera las llaves con:  npx web-push generate-vapid-keys
        2) Pega aquí SOLO la llave PÚBLICA (la privada va en los secretos de Supabase) */
     const URL_SW = "sw.js";
     const VAPID_PUBLIC_KEY = "BI2fmyQSPd3TPSs5jO-EFGNlXIeG5NnqjFRvAic7kc4nGNOgG2OHCjVDK5VOLHX35wmSuoRlDgUU2dro4K6GviQ";
-
     const K_SESION = "bikar_usuario";
     const K_DOC = "bikar_documentacion_vehiculo";
     const K_TEMA = "bikar_tema";
@@ -1119,7 +1117,6 @@
     const MAX_FILAS = 500;
     const VENTANA_ACTIVO_MS = 10 * 60 * 1000; // Un conductor cuenta como activo si reportó conexión en los últimos 10 min (o si tiene notificaciones push activas)
     const LATIDO_CONDUCTOR_MS = 20000;
-
     /* ============================ TARIFAS EN PESOS MEXICANOS (MXN) ============================
        Convertidas de las tarifas originales de Perú al tipo de referencia 1 PEN = 5.26854 MXN:
        - Moto Taxi:     Base MXN $13.17 + $4.74/km (Mínimo $18.44)
@@ -1134,14 +1131,12 @@
       taxi_carga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a1 1 0 0 0-.1-.5l-1.6-3.2a1 1 0 0 0-.9-.5H14"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
       default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'
     };
-
     const CATALOGO = [
       { clave:'moto_taxi',     etiqueta:'Moto Taxi',     desc:'Económico y ágil · 1 pasajero',           base:13.17, porKm:4.74, minTarifa:18.44, espera:'2 min' },
       { clave:'moto_delivery', etiqueta:'Moto Delivery', desc:'Envíos de paquetes, comida y documentos',  base:16.86, porKm:5.80, minTarifa:23.71, espera:'3 min' },
       { clave:'taxi_auto',     etiqueta:'Taxi Auto',     desc:'Auto sedán cómodo · hasta 4 pasajeros',    base:23.71, porKm:7.38, minTarifa:34.25, espera:'4 min' },
       { clave:'taxi_carga',    etiqueta:'Taxi Carga',    desc:'Mudanzas, carga pesada y encomiendas',     base:84.30, porKm:14.75,minTarifa:105.37,espera:'8 min' }
     ];
-
     /* Normaliza cualquier etiqueta a la clave canónica del catálogo */
     function normalizarClaveServicio(raw) {
       if (raw === null || raw === undefined || raw === '') return null;
@@ -1157,20 +1152,17 @@
     const servicioPorClave = (c) => CATALOGO.find(s => s.clave === c) || null;
     const etiquetaServicio = (c) => { const s = servicioPorClave(c); return s ? s.etiqueta : 'Servicio'; };
     const iconoServicio   = (c) => ICONOS[c] || ICONOS.default;
-
     function tarifaDe(s) {
       const dist = Number(distanciaKm || 0);
       const calculo = s.base + (dist * s.porKm);
       const final = Math.max(s.minTarifa, calculo);
       return Math.round(final * 10) / 10;
     }
-
     function formatoMoneda(v) {
       let n = Number(v || 0);
       if (n > 500) n = n / 1000; // Compatibilidad con registros antiguos en miles
       return '$' + n.toFixed(2) + ' MXN';
     }
-
     /* ============================ ESTADO ============================ */
     let modoActual = 'pasajero', origen = null, destino = null;
     let origenNombre = 'Ubicación actual', origenDetalle = '', destinoNombre = '', destinoDetalle = '';
@@ -1183,7 +1175,6 @@
     let viajesIdsVistos = null; // IDs de viajes ya mostrados al conductor (null = primera carga)
     let seqViajes = 0;
     let sesionYaVerificada = false, vistaHistorial = 'servicios', historialViajes = [], historialCargando = false;
-
     // Notificaciones push y sonido
     let swRegistro = null, swListenerOk = false; // Service Worker
     let pushSuscrito = false;                    // true cuando este dispositivo quedó registrado para recibir push
@@ -1194,13 +1185,11 @@
     const avisosEstado = new Set();              // "idViaje-estado" ya avisados con sonido (evita duplicados)
     let promesaPushPasajero = null;              // Alta de notificaciones del pasajero en curso
     const viajesAvisados = new Set();            // Viajes ya avisados con sonido (evita sonidos duplicados)
-
     let map, geocoder, autocompleteService, placesService, directionsService, directionsRenderer;
     let tokenOrigen = null, tokenDestino = null, marcadorOrigen = null, marcadorDestino = null, infoOrigen = null;
     let popupDir = null, popupSub = null;
     const timers = { origen:null, destino:null };
     const cacheDir = new Map();
-
     /* ============================ DOM ============================ */
     const $ = (id) => document.getElementById(id);
     const btnCambiarModo = $('btn-cambiar-modo'), uiPasajero = $('ui-pasajero'), uiConductor = $('ui-conductor');
@@ -1216,6 +1205,9 @@
     const resumenDistancia = $('resumen-distancia'), resumenDuracion = $('resumen-duracion');
     const toast = $('toast'), toastText = $('toast-text'), iconMoon = $('icon-moon'), iconSun = $('icon-sun');
     const menuPerfil = $('menu-perfil'), modalPerfil = $('modal-perfil'), modalHistorial = $('modal-historial');
+    const menuItemServiciosTopdrive = $('menu-item-servicios-topdrive'), submenuServiciosTopdrive = $('submenu-servicios-topdrive');
+    const modalVideoServicio = $('modal-video-servicio'), videoServicioPlayer = $('video-servicio-player');
+    const videoServicioTitulo = $('video-servicio-titulo'), videoServicioLoader = $('video-servicio-loader');
     const modalAyuda = $('modal-ayuda'), modalConfirmar = $('modal-confirmar'), modalVehiculo = $('modal-vehiculo');
     const historialContenido = $('historial-contenido'), filtroPeriodo = $('filtro-periodo');
     const tabServicios = $('tab-servicios'), tabPagos = $('tab-pagos');
@@ -1225,9 +1217,8 @@
     const btnIrViajeActivo = $('btn-ir-viaje-activo'), btnCancelarViaje = $('btn-cancelar-viaje');
     const avisoPush = $('aviso-push'), avisoPushTit = $('aviso-push-tit'), avisoPushSub = $('aviso-push-sub'), btnActivarPush = $('btn-activar-push');
     const avisoPushPas = $('aviso-push-pasajero'), avisoPushPasTit = $('aviso-push-pasajero-tit'), avisoPushPasSub = $('aviso-push-pasajero-sub'), btnActivarPushPas = $('btn-activar-push-pasajero');
-    const CAPAS = [modalConfirmar, modalAyuda, modalVehiculo, modalPerfil, modalHistorial];
+    const CAPAS = [modalConfirmar, modalVideoServicio, modalAyuda, modalVehiculo, modalPerfil, modalHistorial];
     const abierto = (el) => el && !el.classList.contains('oculto');
-
     /* ============================ HELPERS ============================ */
     const mismoId = (a, b) => a != null && b != null && String(a) === String(b);
     const mismoTexto = (a, b) => !!a && !!b && String(a).toLowerCase().trim() === String(b).toLowerCase().trim();
@@ -1238,7 +1229,6 @@
     const lsJSON = (k) => { try { return JSON.parse(lsGet(k) || 'null'); } catch (e) { return null; } };
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     const tituloClave = (c) => c.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-
     let toastTimer;
     function mostrarToast(mensaje, icono = '✓') {
       toastText.textContent = mensaje;
@@ -1247,7 +1237,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2600);
     }
-
     /* ============================ MAPA ============================ */
     /* Mapa claro: fondo blanco, calles blancas con borde gris suave, textos grises normales */
     const ESTILO_CLARO = [
@@ -1303,8 +1292,7 @@
       {featureType:'water',elementType:'geometry',stylers:[{color:'#141a1f'}]},
       {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#4a5560'}]}
     ];
-    const estiloActual = () => document.body.classList.contains('dark-mode') ? ESTILO_OSCURO : ESTILO_CLARO;
-
+    const estiloActual = () => document.body.classList.contains('dark-mode') ? ESTILO_CLARO : ESTILO_OSCURO;
     function cargarGoogleMaps() {
       const s = document.createElement('script');
       s.src = 'https://maps.googleapis.com/maps/api/js?key=' + GOOGLE_MAPS_API_KEY +
@@ -1313,7 +1301,6 @@
       s.onerror = () => { if (statusPasajero) statusPasajero.textContent = 'No se pudo cargar Google Maps. Revisa tu conexión.'; };
       document.head.appendChild(s);
     }
-
     function iconoMarcador(color) {
       return {
         path: 'M12 2C7.6 2 4 5.6 4 10c0 5.8 8 12 8 12s8-6.2 8-12c0-4.4-3.6-8-8-8z',
@@ -1321,7 +1308,6 @@
         scale: 1.7, anchor: new google.maps.Point(12, 22)
       };
     }
-
     window.iniciarMapa = function () {
       map = new google.maps.Map($('map'), {
         center: { lat: -12.0464, lng: -77.0428 }, zoom: 14,
@@ -1338,19 +1324,15 @@
         polylineOptions: { strokeColor:'#FED700', strokeOpacity:.95, strokeWeight:6 }
       });
       infoOrigen = new google.maps.InfoWindow({ disableAutoPan: true, maxWidth: 280 });
-
       // Solo el pasajero puede interactuar tocando el mapa para marcar destino
       map.addListener('click', (e) => {
         if (modoActual !== 'pasajero' || viajeActivoPasajero) return;
         establecerDestino({ lat: e.latLng.lat(), lng: e.latLng.lng() }, null, null, true);
       });
-
       obtenerUbicacionActual(true);
     };
-
     /* ============================ GEOCODIFICACIÓN ============================ */
     const comp = (list, tipo) => { const c = (list || []).find(x => x.types.includes(tipo)); return c ? c.short_name : ''; };
-
     function direccionCorta(r) {
       if (!r) return '';
       if (r.name && !/^\d+[\s-]*$/.test(String(r.name))) {
@@ -1376,7 +1358,6 @@
       ].filter(Boolean);
       return [...new Set(partes)].join(', ');
     }
-
     function geocodificarInverso(latLng) {
       const clave = latLng.lat.toFixed(5) + ',' + latLng.lng.toFixed(5);
       if (cacheDir.has(clave)) return Promise.resolve(cacheDir.get(clave));
@@ -1391,7 +1372,6 @@
         });
       });
     }
-
     /* ============================ ORIGEN / DESTINO ============================ */
     function contenidoPopupOrigen() {
       const cont = document.createElement('div');
@@ -1407,7 +1387,6 @@
       popupSub.className = 'popup-origen-sub';
       popupSub.textContent = origenDetalle;
       cont.append(label, popupDir, popupSub);
-
       // Solo el pasajero tiene el botón para cambiar el punto de partida
       if (!esConductor) {
         const btn = document.createElement('button');
@@ -1419,13 +1398,11 @@
       }
       return cont;
     }
-
     function mostrarPopupOrigen() {
       if (!marcadorOrigen || !infoOrigen) return;
       infoOrigen.setContent(contenidoPopupOrigen());
       infoOrigen.open({ anchor: marcadorOrigen, map });
     }
-
     function pintarOrigen(coords, corta, detalle) {
       origen = coords;
       origenNombre = corta || 'Ubicación actual';
@@ -1439,7 +1416,6 @@
       } else marcadorOrigen.setPosition(coords);
       mostrarPopupOrigen();
     }
-
     async function establecerOrigen(coords, corta, detalle, centrar) {
       pintarOrigen(coords, corta || 'Buscando dirección…', detalle || '');
       if (centrar) map.panTo(coords);
@@ -1449,7 +1425,6 @@
       }
       if (destino && modoActual === 'pasajero') calcularRuta();
     }
-
     async function establecerDestino(coords, corta, detalle, centrar) {
       if (modoActual === 'conductor') return; // Conductor no establece destino manual
       destino = coords;
@@ -1469,7 +1444,6 @@
       }
       calcularRuta();
     }
-
     function obtenerUbicacionActual(centrar) {
       if (!('geolocation' in navigator)) {
         if (statusPasajero) statusPasajero.textContent = 'Tu navegador no soporta GPS.';
@@ -1483,7 +1457,6 @@
         if (statusPasajero) statusPasajero.textContent = 'GPS desactivado. Puedes buscar tu destino arriba.';
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     }
-
     /* ============================ RUTA + TARIFA ============================ */
     function calcularRuta() {
       if (!origen || !destino || modoActual !== 'pasajero') return;
@@ -1512,10 +1485,8 @@
         mostrarPopupOrigen();
       });
     }
-
     /* ============================ AUTOCOMPLETADO (PASAJERO) ============================ */
     const SVG_PIN = '<svg class="sugerencia-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-
     function buscarSugerencias(texto, contenedor, tipo, alSeleccionar) {
       clearTimeout(timers[tipo]);
       const q = texto.trim();
@@ -1526,7 +1497,6 @@
         if (tipo === 'destino' && !tokenDestino) tokenDestino = new google.maps.places.AutocompleteSessionToken();
         const req = { input: q, language: 'es', sessionToken: tipo === 'origen' ? tokenOrigen : tokenDestino };
         if (origen) req.locationBias = new google.maps.Circle({ center: origen, radius: 40000 });
-
         autocompleteService.getPlacePredictions(req, (preds, status) => {
           contenedor.innerHTML = '';
           if (status !== google.maps.places.PlacesServiceStatus.OK || !preds) return;
@@ -1548,7 +1518,6 @@
         });
       }, 260);
     }
-
     function obtenerDetallePlace(placeId, tipo, callback) {
       placesService.getDetails({
         placeId,
@@ -1566,14 +1535,12 @@
         );
       });
     }
-
     inputDestino.addEventListener('input', () => {
       buscarSugerencias(inputDestino.value, sugDestino, 'destino', (coords, corta, detalle, completa) => {
         inputDestino.value = completa || [corta, detalle].filter(Boolean).join(', ');
         establecerDestino(coords, corta, detalle, true);
       });
     });
-
     inputOrigenModal.addEventListener('input', () => {
       buscarSugerencias(inputOrigenModal.value, sugOrigen, 'origen', (coords, corta, detalle) => {
         establecerOrigen(coords, corta, detalle, true);
@@ -1582,12 +1549,10 @@
         mostrarToast('Punto de partida actualizado');
       });
     });
-
     document.addEventListener('click', (e) => {
       if (inputDestino.contains(e.target) || sugDestino.contains(e.target)) return;
       sugDestino.innerHTML = '';
     });
-
     /* ============================ MODAL ORIGEN (SOLO PASAJERO) ============================ */
     function abrirModalOrigen() {
       if (modoActual === 'conductor') return;
@@ -1604,24 +1569,22 @@
     $('btn-cancelar-modal-origen').addEventListener('click', cerrarModalOrigen);
     $('btn-usar-gps').addEventListener('click', () => { obtenerUbicacionActual(true); cerrarModalOrigen(); });
     modalOrigen.addEventListener('click', (e) => { if (e.target === modalOrigen) cerrarModalOrigen(); });
-
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const capa = CAPAS.find(abierto);
       if (capa === modalConfirmar) { resolverConfirmacion(false); return; }
+      if (capa === modalVideoServicio) { cerrarModalVideoServicio(); return; }
       if (capa) { capa.classList.add('oculto'); return; }
       if (abierto(menuPerfil)) return cerrarMenuPerfil();
       if (abierto(modalOrigen)) return cerrarModalOrigen();
       if (panelServicios.classList.contains('visible')) cerrarPanelServicios();
     });
-
     /* ============================ TEMA ============================ */
     function actualizarIconoTema() {
       const oscuro = document.body.classList.contains('dark-mode');
       iconMoon.classList.toggle('oculto', oscuro);
       iconSun.classList.toggle('oculto', !oscuro);
     }
-
     function inicializarTema() {
       const guardado = lsGet(K_TEMA);
       if (guardado === 'light') {
@@ -1631,7 +1594,6 @@
       }
       actualizarIconoTema();
     }
-
     function alternarTema() {
       document.body.classList.toggle('dark-mode');
       const esOscuro = document.body.classList.contains('dark-mode');
@@ -1643,14 +1605,12 @@
     inicializarTema();
     $('btn-theme-toggle').addEventListener('click', alternarTema);
     $('btn-perfil-tema').addEventListener('click', alternarTema);
-
     /* ============================ ESTADO CONDUCTOR ACTIVO / INACTIVO ============================ */
     function inicializarEstadoConductor() {
       const guardado = lsGet(K_ESTADO_CONDUCTOR);
       conductorActivo = (guardado !== 'false'); // Por defecto activo
       actualizarBotonEstadoConductor();
     }
-
     function actualizarBotonEstadoConductor() {
       if (modoActual !== 'conductor') {
         btnConductorEstado.classList.add('oculto');
@@ -1667,13 +1627,11 @@
         btnConductorEstado.title = 'Estás desconectado. Toca para activarte y recibir viajes.';
       }
     }
-
     async function alternarEstadoConductor() {
       conductorActivo = !conductorActivo;
       lsSet(K_ESTADO_CONDUCTOR, conductorActivo ? 'true' : 'false');
       actualizarBotonEstadoConductor();
       sincronizarEstadoConductorDB();
-
       if (conductorActivo) {
         mostrarToast('Estás ACTIVO · Recibiendo viajes', '✓');
         desbloquearAudio();          // El toque del conductor habilita el sonido TOPDRIVE
@@ -1684,9 +1642,7 @@
         renderizarConductorInactivo();
       }
     }
-
     btnConductorEstado.addEventListener('click', alternarEstadoConductor);
-
     /* Reporta a Supabase si el conductor está activo (y su último latido de conexión) */
     let columnasActividadOk = true;
     async function sincronizarEstadoConductorDB() {
@@ -1707,7 +1663,6 @@
         }
       } catch (e) { console.warn('Estado conductor:', e); }
     }
-
     function renderizarConductorInactivo() {
       const etiqueta = claveServicioConductor ? etiquetaServicio(claveServicioConductor) : 'tu categoría';
       viajesIdsVistos = null;
@@ -1722,26 +1677,16 @@
           '<div class="conductor-inactivo-sub">Actualmente no recibirás solicitudes de <b>' + esc(etiqueta) + '</b> porque tu estado es inactivo.<br>Toca el botón verde/rojo arriba a la derecha para conectarte.</div>' +
         '</div>';
     }
-
-    /* ============================ NOTIFICACIONES PUSH Y SONIDO TOPDRIVE (CONDUCTOR) ============================
-       - Service Worker (sw.js): recibe los push aunque la app esté cerrada o en segundo plano.
-       - Suscripción Web Push guardada en Supabase (tabla push_suscripciones, vía RPC).
-       - Sonido TOPDRIVE sintetizado con Web Audio cuando la app está abierta (primer plano o segundo plano).
-       - Un conductor con push activo sigue contando como ACTIVO aunque cierre la app.
-    ============================================================================================ */
+    /* ============================ NOTIFICACIONES PUSH Y SONIDO TOPDRIVE (CONDUCTOR) ============================ */
     const PUSH_SOPORTADO = window.isSecureContext && ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
     const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
     const esPWAInstalada = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     const esConductorSesion = () => !!usuarioActual && String(usuarioActual.tipo_usuario || '').toLowerCase() === 'conductor';
     const vapidListo = () => !!VAPID_PUBLIC_KEY && !/^PEGA/i.test(VAPID_PUBLIC_KEY) && VAPID_PUBLIC_KEY.length > 40;
-
-    /* ---------- Sonido TOPDRIVE ---------- */
-    // Melodía característica: [frecuencia Hz, inicio s, duración s]
     const MELODIA_TOPDRIVE = [
       [659.25, 0.00, 0.35], [880.00, 0.14, 0.35], [1108.73, 0.28, 0.35], [1318.51, 0.42, 0.75],
       [1108.73, 0.95, 0.35], [1318.51, 1.09, 0.35], [1760.00, 1.23, 1.10]
     ];
-
     function crearAudio() {
       if (audioCtx) return audioCtx;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1749,8 +1694,6 @@
       try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
       return audioCtx;
     }
-
-    // Los navegadores solo permiten sonar tras un toque del usuario: se desbloquea con el primer toque
     function desbloquearAudio() {
       const ctx = crearAudio();
       if (!ctx || ctx.state === 'running') return;
@@ -1761,7 +1704,6 @@
       } catch (e) {}
     }
     ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((ev) => document.addEventListener(ev, desbloquearAudio, { passive: true }));
-
     function tonoCampana(ctx, freq, inicio, dur, vol) {
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, inicio);
@@ -1775,13 +1717,11 @@
         o.start(inicio); o.stop(inicio + dur + 0.05);
       });
     }
-
     function sonidoNuevoViaje(repeticiones) {
       const ctx = crearAudio();
       if (!ctx) return;
       const pedido = Date.now();
       const reproducir = () => {
-        // Si no se pudo activar el audio a tiempo, no se reproduce un sonido atrasado
         if (ctx.state !== 'running' || Date.now() - pedido > 5000) return;
         const t0 = ctx.currentTime + 0.05;
         for (let r = 0; r < (repeticiones || 2); r++) {
@@ -1791,8 +1731,6 @@
       if (ctx.state === 'running') reproducir();
       else ctx.resume().then(reproducir).catch(() => {});
     }
-
-    // Suena una sola vez por viaje (evita duplicados entre el tiempo real y el aviso del Service Worker)
     function avisarViajesNuevos(ids) {
       let hayNuevo = false;
       (ids || []).forEach((id) => {
@@ -1805,8 +1743,6 @@
       if (viajesAvisados.size > 300) Array.from(viajesAvisados).slice(0, 100).forEach((x) => viajesAvisados.delete(x));
       if (hayNuevo) sonidoNuevoViaje(2);
     }
-
-    /* ---------- Service Worker ---------- */
     async function registrarServiceWorker() {
       if (!window.isSecureContext) {
         ultimoErrorPush = 'Web Push requiere HTTPS (o localhost).';
@@ -1830,18 +1766,15 @@
         return null;
       }
     }
-
     function alMensajeServiceWorker(ev) {
       const d = ev && ev.data;
       if (!d || typeof d !== 'object') return;
       if (d.tipo === 'push-viaje') {
-        // Llegó un push de viaje nuevo con la app abierta (o en segundo plano): suena el tono TOPDRIVE y se actualiza la lista
         if (modoActual === 'conductor' && conductorActivo) {
           avisarViajesNuevos([d.viaje_id]);
           cargarViajesSolicitados();
         }
       } else if (d.tipo === 'push-estado') {
-        // Llegó un aviso de cambio de estado del viaje (conductor asignado, en curso, finalizado, cancelado)
         anunciarEstadoViaje(d.viaje_id, d.estado, null, true);
         verificarViajeEnProgresoUsuario();
       } else if (d.tipo === 'abrir-viaje') {
@@ -1850,11 +1783,7 @@
         if (usuarioActual) suscribirPush(false);
       }
     }
-
-    /* ---------- Suscripción Web Push ---------- */
     const TEXTO_SIN_RESPUESTA_PERMISO = 'El navegador no mostró la ventana de permiso. Toca el candado o la campana junto a la dirección web → Permisos → Notificaciones → Permitir, y vuelve a tocar Reintentar.';
-
-    // Evita que el botón se quede esperando para siempre si algo no responde
     function conLimite(promesa, ms, mensaje) {
       let t;
       return Promise.race([
@@ -1862,8 +1791,6 @@
         new Promise((_, rechazar) => { t = setTimeout(() => rechazar(new Error(mensaje)), ms); })
       ]).finally(() => clearTimeout(t));
     }
-
-    // Pide el permiso de notificaciones (compatible con la versión antigua de Safari basada en callback)
     function pedirPermisoNotificaciones() {
       return new Promise((resolve) => {
         let hecho = false;
@@ -1875,8 +1802,6 @@
         setTimeout(() => fin(), 60000);
       });
     }
-
-    /* ---------- Bitácora de diagnóstico: guarda en Supabase cada paso al activar los avisos ---------- */
     const VERSION_PUSH = 'diag-1';
     function diagInfo() {
       return 'v=' + VERSION_PUSH + ' https=' + window.isSecureContext + ' sw=' + ('serviceWorker' in navigator) +
@@ -1896,7 +1821,6 @@
         }).then(() => {}, () => {});
       } catch (e) {}
     }
-
     function urlBase64ToUint8Array(b64) {
       const pad = '='.repeat((4 - b64.length % 4) % 4);
       const base64 = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
@@ -1905,7 +1829,6 @@
       for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
       return out;
     }
-
     function bufferABase64Url(buf) {
       if (!buf) return '';
       const bytes = new Uint8Array(buf);
@@ -1913,17 +1836,15 @@
       for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
       return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
-
     async function suscribirPush(pedirPermiso) {
       ultimoErrorPush = '';
       if (!window.isSecureContext) { ultimoErrorPush = 'Web Push requiere HTTPS (o localhost).'; return false; }
       if (!db) { ultimoErrorPush = 'No se pudo conectar con Supabase.'; return false; }
       if (!usuarioActual || usuarioActual.id == null) { ultimoErrorPush = 'No se encontró el ID de la cuenta activa.'; return false; }
       if (!PUSH_SOPORTADO) { ultimoErrorPush = 'Este navegador no admite Web Push.'; return false; }
-      const rolPush = esConductorSesion() ? 'conductor' : 'pasajero'; // el pasajero también recibe avisos de su viaje
+      const rolPush = esConductorSesion() ? 'conductor' : 'pasajero';
       if (!vapidListo()) { ultimoErrorPush = 'Falta configurar la llave pública VAPID.'; console.warn('Push: falta pegar VAPID_PUBLIC_KEY en la sección CONFIG del código.'); return false; }
       try {
-        // El permiso se pide primero, mientras el toque del usuario sigue siendo válido
         let permiso = Notification.permission;
         if (permiso === 'default' && pedirPermiso) {
           permiso = await pedirPermisoNotificaciones();
@@ -1933,14 +1854,11 @@
           ultimoErrorPush = permiso === 'denied' ? 'El permiso de notificaciones está bloqueado en el navegador.' : TEXTO_SIN_RESPUESTA_PERMISO;
           return false;
         }
-
         const reg = await registrarServiceWorker();
         if (!reg) { logPush('sw-error', ultimoErrorPush); return false; }
         logPush('sw-registrado', reg.scope);
         await conLimite(navigator.serviceWorker.ready, 15000, 'El Service Worker (sw.js) no se activó. Verifica que sw.js esté en la misma carpeta que index.html.');
-
         let sub = await conLimite(reg.pushManager.getSubscription(), 10000, 'El navegador no respondió al consultar la suscripción push.');
-        // Si la llave VAPID cambió, se renueva la suscripción
         if (sub && sub.options && sub.options.applicationServerKey &&
             bufferABase64Url(sub.options.applicationServerKey) !== VAPID_PUBLIC_KEY) {
           try { await sub.unsubscribe(); } catch (e) {}
@@ -1951,7 +1869,6 @@
             reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) }),
             20000, 'El servicio push del navegador no respondió. Revisa tu conexión e inténtalo de nuevo.');
         }
-
         logPush('suscripcion-navegador-ok', (() => { try { return new URL(sub.endpoint).host; } catch (e) { return 'endpoint'; } })());
         const j = sub.toJSON(), keys = j.keys || {};
         const { error } = await conLimite(db.rpc('bikar_registrar_push', {
@@ -1983,7 +1900,6 @@
         return false;
       }
     }
-
     async function desactivarPush() {
       try {
         if (PUSH_SOPORTADO) {
@@ -2003,29 +1919,20 @@
       } catch (e) {}
       pushSuscrito = false;
     }
-
-    /* ---------- Notificación del sistema creada por la propia app ----------
-       Aparece en la barra / pantalla principal del móvil cuando la app está en segundo plano o con la pantalla bloqueada
-       y la app detecta el evento. Es el respaldo del push del servidor: si suena, también se muestra. */
     const urlAppBase = () => location.href.split('#')[0].split('?')[0];
-
     async function notificarSistema(titulo, cuerpo, op) {
       op = op || {};
       try {
         if (!('Notification' in window) || Notification.permission !== 'granted') return false;
-        // Con la app a la vista no hace falta: ya se ve la tarjeta, el aviso y suena el tono
         const enPrimerPlano = !document.hidden && document.hasFocus();
         if (enPrimerPlano && !op.forzar) return false;
-
         const icono = new URL('icon-192.png', location.href).href;
         const opciones = {
           body: cuerpo || '', icon: icono, tag: op.tag || 'bikar-aviso',
-          renotify: false,          // el mismo tag (p. ej. el push del servidor) reemplaza sin sonar dos veces
-          silent: false, requireInteraction: !!op.persistente,
+          renotify: false, silent: false, requireInteraction: !!op.persistente,
           vibrate: op.vibrar || [250, 100, 250, 100, 400], timestamp: Date.now(),
           data: { url: op.url || urlAppBase(), viaje_id: op.viaje_id || null, tipo: op.tipo || null }
         };
-
         let reg = null;
         if ('serviceWorker' in navigator) {
           reg = await registrarServiceWorker();
@@ -2043,8 +1950,6 @@
         return false;
       }
     }
-
-    // Conductor: una notificación del sistema por cada solicitud nueva detectada
     function notificarViajesNuevosSistema(lista) {
       (lista || []).forEach((v) => {
         const k = String(v.id);
@@ -2060,9 +1965,6 @@
         );
       });
     }
-
-    // Pasajero: pide el permiso (con un toque suyo) y registra este dispositivo para recibir los avisos de su viaje:
-    // conductor asignado, viaje en curso, finalizado o cancelado — aunque la app esté cerrada.
     async function iniciarPushPasajero(pedirPermiso) {
       if (!usuarioActual || esConductorSesion()) return false;
       if (!PUSH_SOPORTADO) {
@@ -2089,8 +1991,6 @@
       pintarAvisoPush(ok ? null : 'error');
       return ok;
     }
-
-    /* ---------- Cambios de estado del viaje: sonido TOPDRIVE + aviso (pasajero y conductor) ---------- */
     function grupoEstadoViaje(est) {
       const e = String(est || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
       if (/cancel|rechaz|anul/.test(e)) return 'cancelado';
@@ -2100,8 +2000,6 @@
       if (['solicitado', 'buscando', 'pendiente'].includes(e)) return 'solicitado';
       return '';
     }
-
-    // textos: [título de la notificación, cuerpo, mensaje corto del aviso en pantalla, icono del aviso]
     const TEXTOS_ESTADO_PASAJERO = {
       aceptado:   ['✅ ¡Conductor asignado!', 'Tu conductor aceptó el servicio y va hacia tu dirección de partida. Prepárate para abordar.', '¡Conductor asignado! Va hacia tu dirección', '✓'],
       encurso:    ['🚖 Viaje en curso', 'Vas rumbo a tu destino. ¡Buen viaje!', 'Viaje en curso · Vas rumbo a tu destino', '✓'],
@@ -2111,29 +2009,21 @@
     const TEXTOS_ESTADO_CONDUCTOR = {
       cancelado:  ['❌ Viaje cancelado', 'El pasajero canceló el viaje.', 'El pasajero canceló el viaje', '!']
     };
-
-    // Suena el tono TOPDRIVE (y muestra la notificación del sistema si la app no está a la vista) UNA sola vez por cambio de estado
     function anunciarEstadoViaje(idViaje, estado, viaje, desdePush) {
       if (!usuarioActual || idViaje === null || idViaje === undefined) return;
       const esCond = esConductorSesion();
       const grupo = grupoEstadoViaje(estado);
       const t = (esCond ? TEXTOS_ESTADO_CONDUCTOR : TEXTOS_ESTADO_PASAJERO)[grupo];
       if (!t) return;
-      // Si el propio pasajero canceló, no se le avisa de lo que acaba de hacer
       if (!esCond && grupo === 'cancelado' && viaje && String(viaje.cancelado_por || '').toLowerCase() === 'pasajero') return;
-
       const k = String(idViaje) + '-' + grupo;
       if (avisosEstado.has(k)) return;
       avisosEstado.add(k);
       if (avisosEstado.size > 200) Array.from(avisosEstado).slice(0, 80).forEach((x) => avisosEstado.delete(x));
-
       sonidoNuevoViaje(1);
       mostrarToast(t[2], t[3]);
       try { if (navigator.vibrate) navigator.vibrate([200, 80, 200]); } catch (e) {}
       if (!desdePush) {
-        // El service worker ya muestra su propia notificación cuando llega el push; esta es el respaldo local
-        // forzar: aparece en la bandeja de notificaciones del móvil también con la app abierta.
-        // Misma etiqueta que el aviso del servidor: si llegan los dos, uno reemplaza al otro sin duplicarse.
         notificarSistema(t[0], t[1], {
           forzar: true,
           tag: 'topdrive-estado-' + idViaje + '-' + grupo, viaje_id: idViaje, tipo: 'estado_viaje',
@@ -2141,10 +2031,7 @@
         });
       }
     }
-
-    /* ---------- Aviso visual para el conductor ---------- */
     function pintarAvisoPush(estado) {
-      // Mismo recuadro para los dos roles: el del conductor (panel de viajes) o el del pasajero (panel de solicitar viaje)
       const pas = !esConductorSesion();
       const caja = pas ? avisoPushPas : avisoPush;
       const tit = pas ? avisoPushPasTit : avisoPushTit;
@@ -2175,7 +2062,6 @@
       else btn.classList.add('oculto');
       caja.classList.remove('oculto');
     }
-
     async function iniciarPushConductor(pedirPermiso) {
       if (!usuarioActual || !esConductorSesion()) return false;
       if (!PUSH_SOPORTADO) {
@@ -2187,7 +2073,6 @@
       if (Notification.permission === 'denied') { ultimoErrorPush = 'El permiso está bloqueado en el navegador.'; pintarAvisoPush('bloqueado'); return false; }
       if (Notification.permission === 'default' && !pedirPermiso) { pintarAvisoPush('activar'); return false; }
       if (Notification.permission === 'default') {
-        // El permiso se pide aquí (dentro del toque del usuario) y NO depende de la llave VAPID
         await pedirPermisoNotificaciones();
         if (Notification.permission === 'denied') { ultimoErrorPush = 'El permiso está bloqueado en el navegador.'; pintarAvisoPush('bloqueado'); return false; }
         if (Notification.permission !== 'granted') { ultimoErrorPush = TEXTO_SIN_RESPUESTA_PERMISO; pintarAvisoPush('error'); return false; }
@@ -2198,14 +2083,12 @@
         pintarAvisoPush('config');
         return false;
       }
-
       const ok = await suscribirPush(pedirPermiso);
       if (ok) pintarAvisoPush(null);
       else if (Notification.permission === 'denied') pintarAvisoPush('bloqueado');
       else pintarAvisoPush('error');
       return ok;
     }
-
     btnActivarPush.addEventListener('click', async () => {
       desbloquearAudio();
       btnActivarPush.disabled = true;
@@ -2218,15 +2101,12 @@
       logPush(ok ? 'resultado-ok' : 'resultado-error', ok ? 'ok' : ultimoErrorPush);
       if (ok && pushSuscrito) {
         mostrarToast('Notificaciones activadas · Recibirás los viajes con la app cerrada', '✓');
-        sonidoNuevoViaje(1); // Vista previa del sonido TOPDRIVE
-        // Notificación de prueba en la barra del móvil: confirma que el dispositivo muestra los avisos
+        sonidoNuevoViaje(1);
         notificarSistema('🔔 TOPDRIVE · Avisos activados', 'Así te llegarán las solicitudes de viaje.', { forzar: true, tag: 'bikar-prueba' });
       } else {
         mostrarToast('No se activaron los avisos · mira el detalle en el recuadro', '!');
       }
     });
-
-    // Botón «Activar» del pasajero
     btnActivarPushPas.addEventListener('click', async () => {
       desbloquearAudio();
       btnActivarPushPas.disabled = true;
@@ -2239,15 +2119,13 @@
       logPush(ok ? 'resultado-ok' : 'resultado-error', ok ? 'ok' : ultimoErrorPush);
       if (ok && pushSuscrito) {
         mostrarToast('Notificaciones activadas · Te avisaremos de tu viaje aunque cierres la app', '✓');
-        sonidoNuevoViaje(1); // Vista previa del sonido TOPDRIVE
+        sonidoNuevoViaje(1);
         notificarSistema('🔔 TOPDRIVE · Avisos activados', 'Así te llegarán los avisos de tu viaje.', { forzar: true, tag: 'bikar-prueba' });
       } else {
         mostrarToast('No se activaron los avisos · mira el detalle en el recuadro', '!');
       }
     });
-
     /* ============================ DETECCIÓN DE VIAJE EN PROGRESO (PASAJERO Y CONDUCTOR) ============================ */
-    /* Aplica el color correspondiente al estado del viaje en la alerta, el bloqueo y el acceso del menú */
     function aplicarColorEstadoAlerta(clase) {
       const clases = ['estado-solicitado', 'estado-aceptado', 'estado-encurso'];
       alertaViajeActivo.classList.remove.apply(alertaViajeActivo.classList, clases);
@@ -2258,14 +2136,12 @@
       bloqueoViajeActivo.classList.add(clase);
       menuItemMisViajes.classList.add(clase);
     }
-
     async function verificarViajeEnProgresoUsuario() {
       if (!usuarioActual || !db) return;
       const esConductor = (modoActual === 'conductor' || usuarioActual.tipo_usuario === 'conductor');
       const idUsuario = esConductor
         ? (usuarioActual.conductor_id || usuarioActual.id || CONDUCTOR_ID_PRUEBA)
         : (usuarioActual.id || usuarioActual.Id || PASAJERO_ID_PRUEBA);
-
       try {
         let query = db.from('viajes').select('*');
         if (esConductor) {
@@ -2273,49 +2149,34 @@
         } else {
           query = query.eq('pasajero_id', idUsuario);
         }
-
         const { data, error } = await query.order('id', { ascending: false }).limit(1);
         if (error) return;
-
         let ultimoEstado = '';
-
         if (data && data.length > 0) {
           const viaje = data[0];
           const est = String(viaje.estado || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
           ultimoEstado = est;
-
-          // Si el estado cambió desde la última lectura (no en la primera carga de la página): suena el tono TOPDRIVE
           const grupoPrevio = estadosViajeVistos.get(String(viaje.id));
           const grupoActual = grupoEstadoViaje(est);
           estadosViajeVistos.set(String(viaje.id), grupoActual);
           if (grupoPrevio !== undefined && grupoPrevio !== grupoActual) anunciarEstadoViaje(viaje.id, grupoActual, viaje, false);
-
-          // Estados finalizados o cancelados (Paso 4): cualquier variante de cancelado/finalizado
           const esFinalizado = /finaliz|complet|termin|conclu|cancel|rechaz|anul/.test(est);
-
-          // Estados activos (Pasos 1, 2 y 3)
           const esPaso1 = ['solicitado', 'buscando', 'pendiente'].includes(est);
           const esPaso2 = ['aceptado', 'asignado'].includes(est);
           const esPaso3 = ['en_camino', 'en_curso', 'en_progreso', 'en_viaje', 'iniciado'].includes(est);
-
           const esActivo = !esFinalizado && (esPaso1 || esPaso2 || esPaso3);
-
           if (esActivo) {
             huboViajeActivo = true;
             const rol = esConductor ? 'conductor' : 'pasajero';
             const url = 'viaje.html?id=' + viaje.id + '&rol=' + rol;
-
             alertaViajeActivo.href = url;
             alertaViajeActivo.classList.remove('oculto');
             menuItemMisViajes.classList.remove('oculto');
             menuItemMisViajes.onclick = () => { window.location.href = url; };
-
             const txtAlerta = $('txt-alerta-viaje');
             const txtMenu = $('txt-menu-mis-viajes');
             const txtBloqueoTit = $('txt-bloqueo-tit');
             const txtBloqueoSub = $('txt-bloqueo-sub');
-
-            // Actualización dinámica del texto y del color según el paso en el que se encuentra el viaje
             if (esPaso1) {
               aplicarColorEstadoAlerta('estado-solicitado');
               if (txtAlerta) txtAlerta.textContent = esConductor
@@ -2347,25 +2208,19 @@
               if (txtBloqueoTit) txtBloqueoTit.textContent = 'Viaje en curso hacia tu destino';
               if (txtBloqueoSub) txtBloqueoSub.textContent = 'Ya vas en camino con tu conductor. Puedes seguir el recorrido en tiempo real desde el mapa del viaje.';
             }
-
             if (esConductor) {
               viajeActivoConductor = viaje;
-              // Para el conductor no se bloquea la recepción de solicitudes en su categoría
             } else {
               viajeActivoPasajero = viaje;
               bloqueoViajeActivo.classList.remove('oculto');
               seccionSolicitarPasajero.classList.add('oculto');
               btnIrViajeActivo.onclick = () => { window.location.href = url; };
-              // Cancelar solo mientras el viaje no esté en curso hacia el destino
               btnCancelarViaje.classList.toggle('oculto', esPaso3);
-              // Negociación de tarifa en vivo (contraofertas) mientras se busca conductor
               renderNegociacionPasajero(esPaso1 ? viaje : null);
             }
             return;
           }
         }
-
-        // Si no hay viaje o si el último viaje fue FINALIZADO / COMPLETADO / CANCELADO (Paso 4):
         alertaViajeActivo.classList.add('oculto');
         menuItemMisViajes.classList.add('oculto');
         aplicarColorEstadoAlerta(null);
@@ -2374,8 +2229,6 @@
         bloqueoViajeActivo.classList.add('oculto');
         seccionSolicitarPasajero.classList.remove('oculto');
         renderNegociacionPasajero(null);
-
-        // Si hasta hace un instante había un viaje activo y ahora terminó/canceló: liberar la interfaz de inmediato
         if (huboViajeActivo) {
           huboViajeActivo = false;
           if (/cancel|rechaz|anul/.test(ultimoEstado)) mostrarToast('El viaje fue cancelado', '!');
@@ -2386,7 +2239,6 @@
         console.warn('Error al verificar viaje activo:', e);
       }
     }
-
     /* ============================ CANCELAR VIAJE (PASAJERO) ============================ */
     async function cancelarViajePasajero() {
       const v = viajeActivoPasajero;
@@ -2401,20 +2253,18 @@
       btnCancelarViaje.disabled = false;
       if (error) { mostrarToast('No se pudo cancelar: ' + error.message, '!'); return; }
       mostrarToast('Viaje cancelado', '✓');
-      estadosViajeVistos.set(String(v.id), 'cancelado'); // cancelación propia: no se anuncia con sonido
+      estadosViajeVistos.set(String(v.id), 'cancelado');
       huboViajeActivo = false;
       viajeActivoPasajero = null;
       await verificarViajeEnProgresoUsuario();
     }
     btnCancelarViaje.addEventListener('click', cancelarViajePasajero);
-
     /* ============================ USUARIO / SESIÓN ============================ */
     function nombreUsuario(u) {
       if (!u) return 'Usuario TOPDRIVE';
       const n = [u.nombre || u.nombres, u.apellido || u.apellidos].filter(Boolean).join(' ').trim();
       return n || u.nombre_comercio || u.nombre_establecimiento || u.usuario || u.correo || u.email || 'Usuario TOPDRIVE';
     }
-
     function avatarPorDefecto(nombre) {
       const letra = (String(nombre || 'T').trim().charAt(0) || 'T').toUpperCase();
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -2423,14 +2273,11 @@
         'font-family="Inter,Arial" font-size="46" font-weight="800" fill="#ffffff">' + letra + '</text></svg>';
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
-
     function fotoDeUsuario(u) {
       const f = u && (u.foto || u.foto_url || u.avatar || u.imagen || u.foto_perfil);
       return f || avatarPorDefecto(nombreUsuario(u));
     }
-
     const guardarSesion = () => lsSet(K_SESION, JSON.stringify(usuarioActual || {}));
-
     async function traerTabla(tabla, coincide) {
       if (!db) return null;
       try {
@@ -2439,8 +2286,6 @@
         return data.find(coincide) || null;
       } catch (e) { return null; }
     }
-
-    // Fila del usuario por id (evita descargar toda la tabla); respaldo: búsqueda amplia
     async function filaUsuarioPorId(u) {
       if (!db || !u || u.id == null) return null;
       try {
@@ -2451,15 +2296,11 @@
     }
     const filaUsuario = async (u) => (await filaUsuarioPorId(u)) || traerTabla('usuarios', (f) =>
       mismoId(f.id, u.id) || mismoTexto(f.email, u.email || u.correo) || mismoTexto(f.numero_documento, u.numero_documento));
-
-    /* ---- Datos reales del conductor: usuarios → conductores → vehiculos / documentos_conductor ---- */
     const COLS_DOC = 'id,usuario_id,conductor_id,tipo_servicio,marca,modelo,anio,placa';
     const COLS_DOC_FOTO = COLS_DOC + ',foto_vehiculo';
     const BUCKET_DOCUMENTOS = 'documentos-vehiculos';
     const CLAVES_DOC_ARCHIVO = ['dni_ce', 'antecedente_policial', 'brevete', 'foto_vehiculo', 'tarjeta_propiedad', 'revision_tecnica', 'requiere_revision_tecnica'];
     let conductorIdCache = null;
-
-    // Consulta filas por una columna; si alguna columna no existe reintenta con todas (*)
     async function consultarFilas(tabla, columnas, col, val) {
       if (!db || val === null || val === undefined || val === '') return [];
       const lista = columnas === '*' ? ['*'] : [columnas, '*'];
@@ -2467,13 +2308,11 @@
         try {
           const { data, error } = await db.from(tabla).select(cols).eq(col, val).limit(20);
           if (!error) return data || [];
-        } catch (e) { /* reintenta con todas las columnas */ }
+        } catch (e) {}
       }
       return [];
     }
     const masReciente = (filas) => (filas || []).slice().sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0] || null;
-
-    // ID real del conductor (tabla 'conductores'), enlazado por usuario_id
     async function resolverConductorId(u) {
       if (!u) return null;
       if (u.conductor_id !== null && u.conductor_id !== undefined && u.conductor_id !== '') return u.conductor_id;
@@ -2482,8 +2321,6 @@
       conductorIdCache = { usuario: String(u.id), id: f ? f.id : null };
       return conductorIdCache.id;
     }
-
-    // Vehículo (tabla 'vehiculos' por conductor_id) y documentación (tabla 'documentos_conductor')
     async function datosVehiculoDB(u, conFoto) {
       const cid = await resolverConductorId(u);
       const cols = conFoto ? COLS_DOC_FOTO : COLS_DOC;
@@ -2493,8 +2330,6 @@
       if (!doc && cid != null) doc = masReciente(await consultarFilas('documentos_conductor', cols, 'conductor_id', cid));
       return { cid, veh, doc };
     }
-
-    // Resumen: tipo de servicio, marca, modelo, año y placa
     async function resumenVehiculoDB(u) {
       const { veh, doc } = await datosVehiculoDB(u, false);
       if (!veh && !doc) return null;
@@ -2505,27 +2340,23 @@
       });
       return Object.keys(r).length ? r : null;
     }
-
     async function enriquecerUsuario() {
       if (!usuarioActual) return;
       const u = usuarioActual;
       const filaBD = await filaUsuario(u);
       const esConductor = String((filaBD && filaBD.tipo_usuario) || u.tipo_usuario || '').toLowerCase() === 'conductor';
       const vehiculo = esConductor ? await resumenVehiculoDB(u) : null;
-
       documentacionVehiculo = vehiculo;
       const mezcla = mezclar(filaBD, u);
       if (filaBD && filaBD.id != null && mezcla.id == null) mezcla.id = filaBD.id;
       mezcla.foto = u.foto || u.foto_url || (filaBD && (filaBD.foto || filaBD.foto_url)) || '';
       if (esConductor) {
-        // Limpia restos de documentos de sesiones anteriores; los datos del vehículo vienen siempre de Supabase
         CLAVES_DOC_ARCHIVO.concat(['marca', 'modelo', 'anio', 'placa']).forEach((k) => { delete mezcla[k]; });
         if (vehiculo && vehiculo.tipo_servicio) mezcla.tipo_servicio = vehiculo.tipo_servicio;
       }
       usuarioActual = mezcla;
       guardarSesion();
     }
-
     function verificarSesionGuardada() {
       if (sesionYaVerificada) return;
       sesionYaVerificada = true;
@@ -2542,7 +2373,6 @@
         window.location.href = "index.html";
       }
     }
-
     async function aplicarSesionUsuario(usuario) {
       if (!usuario) {
         window.location.href = "index.html";
@@ -2550,8 +2380,9 @@
       }
       fotoHeader.src = fotoDeUsuario(usuario);
       perfilSuperior.classList.remove('oculto');
-
-      // El rol se define directamente por su perfil
+      const esPasajeroMenu = String(usuario.tipo_usuario || '').toLowerCase() === 'pasajero';
+      if (menuItemServiciosTopdrive) menuItemServiciosTopdrive.classList.toggle('oculto', !esPasajeroMenu);
+      if (!esPasajeroMenu) cerrarSubmenuServicios();
       if (usuario.tipo_usuario === 'conductor') {
         modoActual = 'conductor';
         uiPasajero.classList.add('oculto');
@@ -2559,7 +2390,7 @@
         inicializarEstadoConductor();
         sincronizarEstadoConductorDB();
         await resolverServicioDelConductor();
-        iniciarPushConductor(false); // Registra / renueva las notificaciones push de este dispositivo
+        iniciarPushConductor(false);
         if (conductorActivo) {
           cargarViajesSolicitados();
         } else {
@@ -2571,7 +2402,7 @@
         uiConductor.classList.add('oculto');
         uiPasajero.classList.remove('oculto');
         btnConductorEstado.classList.add('oculto');
-        iniciarPushPasajero(false); // Si ya dio el permiso, registra / renueva los avisos de su viaje en este dispositivo
+        iniciarPushPasajero(false);
         if (usuario.tipo_usuario === 'comercio' && !uiPasajero.querySelector('.comercio-info')) {
           uiPasajero.insertAdjacentHTML('afterbegin',
             '<div class="comercio-info"><b>Comercio activo:</b> ' +
@@ -2581,7 +2412,6 @@
         await verificarViajeEnProgresoUsuario();
       }
       actualizarChipUsuario();
-      // Diagnóstico: registra una vez por sesión que esta versión de la app cargó (sirve para saber si el móvil usa una copia vieja)
       try {
         if (!sessionStorage.getItem('topdrive_diag_carga')) {
           sessionStorage.setItem('topdrive_diag_carga', '1');
@@ -2589,37 +2419,101 @@
         }
       } catch (e) {}
     }
-
     /* ============================ MENÚ DE PERFIL ============================ */
     function actualizarChipUsuario() {
       btnCambiarModo.textContent = nombreUsuario(usuarioActual);
       btnCambiarModo.title = 'Sesión activa: ' + (usuarioActual && usuarioActual.tipo_usuario ? usuarioActual.tipo_usuario.toUpperCase() : 'TOPDRIVE');
     }
-
+    function cerrarSubmenuServicios() {
+      if (!submenuServiciosTopdrive || !menuItemServiciosTopdrive) return;
+      submenuServiciosTopdrive.classList.remove('abierto');
+      submenuServiciosTopdrive.classList.add('oculto');
+      submenuServiciosTopdrive.setAttribute('aria-hidden', 'true');
+      menuItemServiciosTopdrive.setAttribute('aria-expanded', 'false');
+    }
+    function alternarSubmenuServicios() {
+      if (!submenuServiciosTopdrive || !menuItemServiciosTopdrive) return;
+      const estaAbierto = submenuServiciosTopdrive.classList.contains('abierto');
+      if (estaAbierto) {
+        cerrarSubmenuServicios();
+      } else {
+        submenuServiciosTopdrive.classList.remove('oculto');
+        submenuServiciosTopdrive.setAttribute('aria-hidden', 'false');
+        menuItemServiciosTopdrive.setAttribute('aria-expanded', 'true');
+        void submenuServiciosTopdrive.offsetWidth;
+        submenuServiciosTopdrive.classList.add('abierto');
+      }
+    }
+    function abrirModalVideoServicio(titulo, urlVideo) {
+      if (!modalVideoServicio || !videoServicioPlayer) return;
+      videoServicioTitulo.textContent = titulo || 'TOPDRIVE';
+      if (videoServicioLoader) videoServicioLoader.classList.remove('oculto');
+      videoServicioPlayer.pause();
+      videoServicioPlayer.src = urlVideo;
+      videoServicioPlayer.load();
+      modalVideoServicio.classList.remove('oculto');
+      const intento = videoServicioPlayer.play();
+      if (intento && typeof intento.catch === 'function') intento.catch(() => {});
+    }
+    function cerrarModalVideoServicio() {
+      if (!modalVideoServicio || !videoServicioPlayer) return;
+      modalVideoServicio.classList.add('oculto');
+      videoServicioPlayer.pause();
+      videoServicioPlayer.removeAttribute('src');
+      videoServicioPlayer.load();
+      if (videoServicioLoader) videoServicioLoader.classList.remove('oculto');
+    }
+    if (videoServicioPlayer) {
+      videoServicioPlayer.addEventListener('loadeddata', () => {
+        if (videoServicioLoader) videoServicioLoader.classList.add('oculto');
+      });
+      videoServicioPlayer.addEventListener('canplay', () => {
+        if (videoServicioLoader) videoServicioLoader.classList.add('oculto');
+      });
+      videoServicioPlayer.addEventListener('error', () => {
+        if (videoServicioLoader) videoServicioLoader.classList.add('oculto');
+        mostrarToast('No se pudo reproducir el video', '!');
+      });
+    }
+    if (menuItemServiciosTopdrive) {
+      menuItemServiciosTopdrive.addEventListener('click', (e) => {
+        e.stopPropagation();
+        alternarSubmenuServicios();
+      });
+    }
+    if (submenuServiciosTopdrive) {
+      submenuServiciosTopdrive.querySelectorAll('.submenu-servicio-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const urlVideo = btn.getAttribute('data-video');
+          const titulo = btn.getAttribute('data-titulo');
+          cerrarMenuPerfil();
+          abrirModalVideoServicio(titulo, urlVideo);
+        });
+      });
+    }
+    $('cerrar-modal-video-servicio').addEventListener('click', cerrarModalVideoServicio);
+    modalVideoServicio.addEventListener('click', (e) => { if (e.target === modalVideoServicio) cerrarModalVideoServicio(); });
     function abrirMenuPerfil() {
       menuPerfil.classList.remove('oculto');
       perfilSuperior.classList.add('activo');
-      menuPerfil.querySelectorAll('.menu-perfil-item').forEach((el) => {
+      menuPerfil.querySelectorAll(':scope > .menu-perfil-item').forEach((el) => {
         el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
       });
     }
-
     function cerrarMenuPerfil() {
+      cerrarSubmenuServicios();
       menuPerfil.classList.add('oculto');
       perfilSuperior.classList.remove('activo');
     }
-
     perfilSuperior.addEventListener('click', (e) => {
       e.stopPropagation();
       abierto(menuPerfil) ? cerrarMenuPerfil() : abrirMenuPerfil();
     });
-
     document.addEventListener('click', (e) => {
       if (!abierto(menuPerfil)) return;
       if (menuPerfil.contains(e.target) || perfilSuperior.contains(e.target)) return;
       cerrarMenuPerfil();
     });
-
     $('menu-item-perfil').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalPerfil(); });
     $('menu-item-historial').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalHistorial(); });
     $('menu-item-ayuda').addEventListener('click', () => { cerrarMenuPerfil(); abrirModalAyuda(); });
@@ -2627,15 +2521,12 @@
       cerrarMenuPerfil();
       if (await confirmarBikar('Cerrar sesión', '¿Estás seguro de que deseas cerrar tu sesión en TOPDRIVE?', 'Sí, cerrar sesión')) cerrarSesion();
     });
-
     async function cerrarSesion() {
-      // Un conductor que cierra sesión deja de contarse como activo
       try {
         if (db && usuarioActual && String(usuarioActual.tipo_usuario || '').toLowerCase() === 'conductor' && usuarioActual.id != null) {
           await db.from('usuarios').update({ conductor_activo: false }).eq('id', usuarioActual.id);
         }
       } catch (e) {}
-      // Y este dispositivo deja de recibir notificaciones push de esa cuenta
       try { await desactivarPush(); } catch (e) {}
       try { localStorage.removeItem(K_SESION); } catch (e) {}
       usuarioActual = null;
@@ -2643,7 +2534,6 @@
       claveServicioConductor = null;
       window.location.href = "index.html";
     }
-
     /* ============================ CONFIRMACIÓN ============================ */
     let resolverConfirmacionActual = null;
     function resolverConfirmacion(valor) {
@@ -2660,7 +2550,6 @@
     $('confirmar-cancelar').addEventListener('click', () => resolverConfirmacion(false));
     $('confirmar-aceptar').addEventListener('click', () => resolverConfirmacion(true));
     modalConfirmar.addEventListener('click', (e) => { if (e.target === modalConfirmar) resolverConfirmacion(false); });
-
     /* ============================ MODAL AYUDA (IFRAME) ============================ */
     function abrirModalAyuda() {
       const iframe = $('iframe-ayuda'), loader = $('ayuda-loader');
@@ -2673,7 +2562,6 @@
     }
     $('cerrar-modal-ayuda').addEventListener('click', () => modalAyuda.classList.add('oculto'));
     modalAyuda.addEventListener('click', (e) => { if (e.target === modalAyuda) modalAyuda.classList.add('oculto'); });
-
     /* ============================ MODAL PERFIL ============================ */
     const ETIQUETAS = {
       usuario:'Usuario', nombre:'Nombre', nombres:'Nombres', apellido:'Apellido', apellidos:'Apellidos',
@@ -2691,17 +2579,13 @@
       fecha_aceptacion_politicas:'Fecha de aceptación de políticas', tipo_documento:'Tipo de documento', numero_documento:'N° de documento',
       created_at:'Fecha de registro', creado_en:'Fecha de registro', fecha_registro:'Fecha de registro'
     };
-
-    /* CAMPOS EXCLUIDOS POR REQUERIMIENTO: id, auth_user_id, conductor_id, password, tokens, etc. */
     const OCULTAS = [
       'id', 'auth_user_id', 'conductor_id', 'usuario_id', 'user_id', 'id_usuario', 'id_conductor',
       'authuserid', 'conductorid', 'usuarioid', 'pass', 'password', 'contrasena', 'contraseña',
       'clave', 'token', 'hash', 'foto', 'foto_url', 'avatar', 'imagen', 'foto_perfil', 'docvehiculo',
       'conductor_activo', 'ultima_conexion', 'recibe_push', 'cancelado_por', 'cancelado_en'
     ];
-
     function valorLegible(clave, valor) {
-      // Las políticas/términos son requisito obligatorio del registro: siempre figuran como aceptadas
       if (/^(politicas?_aceptadas?|acepto_politicas|acepta_politicas|terminos_aceptados|acepto_terminos)$/i.test(String(clave))) return 'Sí';
       if (valor === null || valor === undefined || valor === '' || typeof valor === 'object') return null;
       if (typeof valor === 'boolean') return valor ? 'Sí' : 'No';
@@ -2712,7 +2596,6 @@
       }
       return txt;
     }
-
     function tarjetaDato(label, valor, i) {
       const div = document.createElement('div');
       div.className = 'perfil-dato';
@@ -2722,7 +2605,6 @@
       div.append(l, v);
       return div;
     }
-
     function construirGrupo(titulo, objeto) {
       const wrap = document.createDocumentFragment();
       const grid = document.createElement('div');
@@ -2741,13 +2623,11 @@
       }
       return wrap;
     }
-
     async function abrirModalPerfil() {
       if (!usuarioActual) return;
       const u = usuarioActual;
       $('perfil-foto-grande').src = fotoDeUsuario(u);
       $('perfil-nombre-grande').textContent = nombreUsuario(u);
-
       const rol = String(u.tipo_usuario || 'pasajero');
       let textoRol = rol.charAt(0).toUpperCase() + rol.slice(1);
       if (rol === 'conductor' && u.tipo_servicio) {
@@ -2755,15 +2635,11 @@
         textoRol += ' · ' + (clave ? etiquetaServicio(clave) : u.tipo_servicio);
       }
       $('perfil-rol-badge').textContent = textoRol;
-
-      // Conductor: botón "Mi vehículo" en lugar de "Cambiar tema"
       const esCond = rol === 'conductor';
       $('btn-perfil-vehiculo').classList.toggle('oculto', !esCond);
       $('btn-perfil-tema').classList.toggle('oculto', esCond);
-
       const cont = $('perfil-datos'), extra = $('perfil-extra');
       cont.innerHTML = ''; extra.innerHTML = '';
-
       const grid = document.createElement('div');
       grid.className = 'perfil-datos';
       let i = 0;
@@ -2775,14 +2651,12 @@
       });
       if (i) cont.appendChild(grid);
       else cont.innerHTML = '<div class="perfil-vacio">No hay datos públicos de registro disponibles.</div>';
-
       if (u.tipo_usuario === 'comercio') {
         extra.appendChild(construirGrupo('Datos del comercio', {
           nombre_comercio:u.nombre_comercio, nombre_establecimiento:u.nombre_establecimiento,
           categoria:u.categoria, horario:u.horario, descripcion:u.descripcion, direccion:u.direccion
         }));
       }
-
       let doc = documentacionVehiculo;
       if (!doc && u.tipo_usuario === 'conductor') doc = await resumenVehiculoDB(u);
       if (doc) {
@@ -2791,23 +2665,15 @@
         delete datosDoc.tipo_servicio;
         extra.appendChild(construirGrupo('Datos del vehículo', datosDoc));
       }
-
       modalPerfil.classList.remove('oculto');
     }
-
     $('cerrar-modal-perfil').addEventListener('click', () => modalPerfil.classList.add('oculto'));
     modalPerfil.addEventListener('click', (e) => { if (e.target === modalPerfil) modalPerfil.classList.add('oculto'); });
     $('btn-perfil-historial').addEventListener('click', () => { modalPerfil.classList.add('oculto'); abrirModalHistorial(); });
     fotoHeader.addEventListener('error', () => { fotoHeader.src = avatarPorDefecto(nombreUsuario(usuarioActual)); });
     $('perfil-foto-grande').addEventListener('error', function () { this.src = avatarPorDefecto(nombreUsuario(usuarioActual)); });
-
     /* ============================ MI VEHÍCULO (CONDUCTOR) ============================ */
-    // Solo se muestran datos del vehículo (servicio, marca, modelo, año, placa) y su foto; nunca documentos personales
-
-    /* ---- Foto y datos reales del vehículo desde Supabase ---- */
     const tsDeNombre = (n) => { const m = String(n).match(/_(\d{10,})_/); return m ? Number(m[1]) : 0; };
-
-    // Convierte el valor guardado (URL pública, Base64 o ruta de Storage) en una URL utilizable
     function imagenDesdeValor(valor) {
       if (typeof valor !== 'string') return null;
       const t = valor.trim();
@@ -2819,8 +2685,6 @@
         return r && r.data ? r.data.publicUrl : null;
       } catch (e) { return null; }
     }
-
-    // Respaldo: busca en Storage la última foto del vehículo que subió este conductor
     async function fotoVehiculoDesdeStorage(cid) {
       if (!db || cid === null || cid === undefined) return null;
       try {
@@ -2833,21 +2697,15 @@
         return r && r.data ? r.data.publicUrl : null;
       } catch (e) { return null; }
     }
-
     async function abrirModalVehiculo() {
       if (!usuarioActual) return;
       const u = usuarioActual;
       const contFotos = $('vehiculo-fotos'), cont = $('vehiculo-datos');
-
       contFotos.innerHTML = '<div class="cargando"><div class="loading-pulse"><span></span><span></span><span></span></div>Cargando tu vehículo…</div>';
       cont.innerHTML = '';
       modalPerfil.classList.add('oculto');
       modalVehiculo.classList.remove('oculto');
-
-      // Datos reales: usuarios → conductores (conductor_id) → vehiculos y documentos_conductor
       const { cid, veh, doc } = await datosVehiculoDB(u, true);
-
-      // Foto del vehículo (columna foto_vehiculo; respaldo: última foto en Storage)
       let foto = imagenDesdeValor(doc && doc.foto_vehiculo);
       if (!foto) foto = await fotoVehiculoDesdeStorage(cid);
       contFotos.innerHTML = '';
@@ -2861,8 +2719,6 @@
       } else {
         contFotos.innerHTML = '<div class="vehiculo-sin-foto">No hay foto del vehículo registrada.</div>';
       }
-
-      // Datos del vehículo: servicio, marca, modelo, año y placa
       const valorDe = (k) => {
         const fuentes = [veh, doc];
         for (let n = 0; n < fuentes.length; n++) {
@@ -2890,11 +2746,9 @@
         console.warn('Mi vehículo: sin filas en vehiculos/documentos_conductor para usuario', u.id, '(conductor_id:', cid, '). Ejecuta el SQL de TOPDRIVE y revisa la consulta de diagnóstico.');
       }
     }
-
     $('btn-perfil-vehiculo').addEventListener('click', abrirModalVehiculo);
     $('cerrar-modal-vehiculo').addEventListener('click', () => modalVehiculo.classList.add('oculto'));
     modalVehiculo.addEventListener('click', (e) => { if (e.target === modalVehiculo) modalVehiculo.classList.add('oculto'); });
-
     /* ============================ HISTORIAL Y PAGOS ============================ */
     function fechaDeViaje(v) {
       const f = v.created_at || v.creado_en || v.fecha || v.fecha_creacion || v.fecha_solicitud;
@@ -2902,11 +2756,9 @@
       const d = new Date(f);
       return isNaN(d) ? null : d;
     }
-
     const textoFecha = (d) => !d ? 'Sin fecha' :
       d.toLocaleDateString('es-PE', { day:'2-digit', month:'short', year:'numeric' }) + ' · ' +
       d.toLocaleTimeString('es-PE', { hour:'2-digit', minute:'2-digit' });
-
     function dentroDePeriodo(d, periodo) {
       if (periodo === 'todo' || !d) return true;
       const a = new Date();
@@ -2915,21 +2767,16 @@
       if (periodo === 'mes') return d.getMonth() === a.getMonth() && d.getFullYear() === a.getFullYear();
       return true;
     }
-
     const viajesFiltrados = () => historialViajes.filter(v => dentroDePeriodo(fechaDeViaje(v), filtroPeriodo.value));
-    // Viajes terminados (finalizado / completado / terminado / concluido); excluye cancelados, rechazados y en curso
     const viajesTerminados = (lista) => (lista || []).filter(v => grupoEstadoViaje(v.estado) === 'finalizado');
     const esConductorContexto = () => modoActual === 'conductor' || (usuarioActual && usuarioActual.tipo_usuario === 'conductor');
-
     async function cargarHistorial() {
       historialCargando = true;
       historialContenido.innerHTML = '<div class="cargando"><div class="loading-pulse"><span></span><span></span><span></span></div>Cargando tu historial…</div>';
-
       const u = usuarioActual || {}, con = esConductorContexto();
       const id = con ? (u.conductor_id || u.id || CONDUCTOR_ID_PRUEBA) : (u.id || PASAJERO_ID_PRUEBA);
       let query = db.from('viajes').select('*').order('id', { ascending:false }).limit(MAX_FILAS);
       query = con ? query.eq('conductor_id', id) : query.eq('pasajero_id', id);
-
       try {
         const { data, error } = await query;
         if (error) throw error;
@@ -2944,7 +2791,6 @@
       historialCargando = false;
       renderizarHistorial();
     }
-
     function renderizarHistorial() {
       if (historialCargando) return;
       const con = esConductorContexto();
@@ -2952,9 +2798,7 @@
       $('historial-titulo').textContent = con ? 'Servicios realizados' : 'Historial de servicios';
       const lista = viajesFiltrados();
       historialContenido.innerHTML = '';
-
       if (vistaHistorial === 'pagos') {
-        // Solo los viajes TERMINADOS cuentan como pagos / ingresos (los cancelados o en curso no se suman)
         const pagados = viajesTerminados(lista);
         const total = pagados.reduce((a, v) => a + Number(v.tarifa || 0), 0);
         const n = pagados.length;
@@ -2967,7 +2811,6 @@
             '<div class="pago-kpi" style="animation-delay:.08s"><span class="pago-kpi-label">Servicios</span><span class="pago-kpi-valor">' + n + '</span></div>' +
             '<div class="pago-kpi" style="animation-delay:.14s"><span class="pago-kpi-label">Promedio</span><span class="pago-kpi-valor">' + formatoMoneda(promedio) + '</span></div>' +
           '</div><p class="historial-fecha" style="margin:-4px 0 10px 2px">Mostrando ' + etiqueta + '</p>';
-
         if (!n) {
           wrap.insertAdjacentHTML('beforeend', '<div class="perfil-vacio">Sin viajes terminados en el periodo seleccionado.</div>');
         } else {
@@ -2989,12 +2832,10 @@
         historialContenido.appendChild(wrap);
         return;
       }
-
       if (!lista.length) {
         historialContenido.innerHTML = '<div class="perfil-vacio">No hay servicios en el periodo seleccionado.</div>';
         return;
       }
-
       const cont = document.createElement('div');
       cont.className = 'historial-lista';
       lista.forEach((v, i) => {
@@ -3023,9 +2864,7 @@
       });
       historialContenido.appendChild(cont);
     }
-
     function descargarHistorial() {
-      // En "Mis pagos / Mis ingresos" se descargan solo los viajes terminados (igual que lo que se suma en pantalla)
       const lista = vistaHistorial === 'pagos' ? viajesTerminados(viajesFiltrados()) : viajesFiltrados();
       if (!lista.length) { mostrarToast('No hay datos para descargar', '!'); return; }
       const cab = ['id','tipo_servicio','origen_nombre','destino_nombre','distancia_km','tarifa_mxn','estado','fecha'];
@@ -3043,7 +2882,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1200);
       mostrarToast('Archivo descargado');
     }
-
     function abrirModalHistorial() {
       if (!usuarioActual) { mostrarToast('Inicia sesión para ver tu historial', '!'); return; }
       vistaHistorial = 'servicios';
@@ -3053,7 +2891,6 @@
     }
     $('cerrar-modal-historial').addEventListener('click', () => modalHistorial.classList.add('oculto'));
     modalHistorial.addEventListener('click', (e) => { if (e.target === modalHistorial) modalHistorial.classList.add('oculto'); });
-
     const cambiarVista = (vista) => {
       vistaHistorial = vista;
       tabServicios.classList.toggle('activo', vista === 'servicios');
@@ -3064,24 +2901,17 @@
     tabPagos.addEventListener('click', () => cambiarVista('pagos'));
     filtroPeriodo.addEventListener('change', renderizarHistorial);
     $('btn-descargar-historial').addEventListener('click', descargarHistorial);
-
-    /* ============================ SERVICIO DEL CONDUCTOR ============================ */
     async function resolverServicioDelConductor() {
       claveServicioConductor = null;
       const u = usuarioActual || {};
-      // El servicio real del conductor está en 'vehiculos' / 'documentos_conductor' (no en 'usuarios')
       const resumen = (documentacionVehiculo && documentacionVehiculo.tipo_servicio) ? documentacionVehiculo : await resumenVehiculoDB(u);
       const bruto = (resumen && resumen.tipo_servicio) || u.tipo_servicio || u.servicio || null;
-
       claveServicioConductor = normalizarClaveServicio(bruto);
-
       if (claveServicioConductor) {
         u.tipo_servicio = etiquetaServicio(claveServicioConductor);
         guardarSesion();
       }
     }
-
-    /* ============================ PANEL DE SERVICIOS (PASAJERO) ============================ */
     btnPedirViaje.addEventListener('click', () => {
       if (viajeActivoPasajero) {
         mostrarToast('Tienes un viaje activo en curso', '!');
@@ -3091,10 +2921,9 @@
         mostrarToast('Selecciona origen y destino', '!');
         return;
       }
-      promesaPushPasajero = iniciarPushPasajero(true); // Pide el permiso de notificaciones (dentro del toque del usuario)
+      promesaPushPasajero = iniciarPushPasajero(true);
       abrirPanelServicios();
     });
-
     async function abrirPanelServicios() {
       resumenOrigen.childNodes[0].nodeValue = origenNombre || 'Ubicación actual';
       resumenOrigenSub.textContent = origenDetalle || '';
@@ -3102,16 +2931,13 @@
       resumenDestinoSub.textContent = destinoDetalle || '';
       resumenDistancia.textContent = distanciaKm.toFixed(1) + ' km';
       resumenDuracion.textContent = duracionMin + ' min';
-
       panelServicios.classList.remove('oculto', 'cerrando');
       void panelServicios.offsetWidth;
       panelServicios.classList.add('visible');
       panelServicios.setAttribute('aria-hidden', 'false');
       backdrop.classList.add('visible');
-
       await cargarServiciosDisponibles();
     }
-
     function cerrarPanelServicios() {
       if (!panelServicios.classList.contains('visible')) return;
       panelServicios.classList.remove('visible');
@@ -3126,9 +2952,6 @@
     }
     $('btn-cerrar-servicios').addEventListener('click', cerrarPanelServicios);
     backdrop.addEventListener('click', cerrarPanelServicios);
-
-    /* Cuenta REAL de conductores activos por tipo de servicio desde Supabase */
-    // Lee una tabla probando listas de columnas (de más a menos completa); nivel = índice que funcionó
     async function leerTabla(tabla, intentos, filtro) {
       for (let i = 0; i < intentos.length; i++) {
         try {
@@ -3136,15 +2959,13 @@
           if (filtro) q = q.eq(filtro[0], filtro[1]);
           const r = await q;
           if (!r.error) return { filas: r.data || [], nivel: i };
-        } catch (e) { /* prueba con menos columnas */ }
+        } catch (e) {}
       }
       return { filas: [], nivel: -1 };
     }
-
     async function obtenerConductoresActivos() {
       const conteo = {};
       if (!db) return conteo;
-
       const res = await Promise.all([
         leerTabla('usuarios', [
           'id,tipo_usuario,conductor_activo,ultima_conexion,recibe_push',
@@ -3157,11 +2978,8 @@
         leerTabla('documentos_conductor', ['usuario_id,conductor_id,tipo_servicio'])
       ]);
       const ru = res[0], rc = res[1], rv = res[2], rd = res[3];
-
-      // usuarios.id → conductores.id
       const condDeUsuario = new Map();
       rc.filas.forEach((c) => { if (c.usuario_id !== null && c.usuario_id !== undefined) condDeUsuario.set(String(c.usuario_id), c.id); });
-      // Servicio registrado: vehiculos (por conductor_id) y documentos_conductor (por usuario_id / conductor_id)
       const servVeh = new Map(), servDocUsuario = new Map(), servDocCond = new Map();
       rv.filas.forEach((v) => {
         const k = normalizarClaveServicio(v.tipo_servicio);
@@ -3173,17 +2991,12 @@
         if (d.usuario_id !== null && d.usuario_id !== undefined) servDocUsuario.set(String(d.usuario_id), k);
         if (d.conductor_id !== null && d.conductor_id !== undefined) servDocCond.set(String(d.conductor_id), k);
       });
-
-      // Estricto: existe la columna conductor_activo (niveles 0, 1 y 2) y, en los niveles 0 y 1, ultima_conexion
       const estricto = ru.nivel >= 0 && ru.nivel <= 2;
       if (!estricto) console.warn('usuarios.conductor_activo no existe: ejecuta el SQL de TOPDRIVE para contar solo conductores activos.');
       const ahora = Date.now();
-
       ru.filas.forEach((u) => {
         if (estricto) {
           if (u.conductor_activo !== true) return;
-          // Un conductor con notificaciones push activas (recibe_push) sigue ACTIVO aunque tenga la app cerrada:
-          // solo se le exige conexión reciente cuando NO puede recibir push.
           if (ru.nivel <= 1 && u.ultima_conexion && u.recibe_push !== true) {
             const t = new Date(u.ultima_conexion).getTime();
             if (!isNaN(t) && (ahora - t) > VENTANA_ACTIVO_MS) return;
@@ -3199,25 +3012,19 @@
       if (!Object.keys(conteo).length) console.warn('Servicios: 0 conductores activos. Conductores activos encontrados:', ru.filas.filter((x) => x.conductor_activo === true).length);
       return conteo;
     }
-
-    /* Muestra solo los servicios que tienen conductores realmente activos */
     async function cargarServiciosDisponibles() {
       serviciosLista.innerHTML = '<div class="cargando"><div class="loading-pulse"><span></span><span></span><span></span></div>Buscando conductores activos…</div>';
       cerrarOfertaPasajero();
-
       const conteoActivos = await obtenerConductoresActivos();
       const disponibles = CATALOGO.filter((s) => conteoActivos[s.clave] > 0);
-
       serviciosLista.innerHTML = '';
       servicioSeleccionado = null;
       btnConfirmarServicio.disabled = true;
       btnConfirmarServicio.textContent = 'Selecciona un servicio';
-
       if (!disponibles.length) {
         serviciosLista.innerHTML = '<div class="cargando">No hay conductores activos en este momento. Intenta de nuevo en unos minutos.</div>';
         return;
       }
-
       disponibles.forEach((s) => {
         const tarifa = tarifaDe(s);
         const n = conteoActivos[s.clave];
@@ -3242,26 +3049,21 @@
           servicioSeleccionado = Object.assign({}, s, { tarifa, oferta: tarifa });
           btnConfirmarServicio.disabled = false;
           btnConfirmarServicio.textContent = 'Confirmar ' + s.etiqueta + ' · ' + formatoMoneda(tarifa);
-          abrirOfertaPasajero(servicioSeleccionado); // El pasajero puede proponer su propio precio
+          abrirOfertaPasajero(servicioSeleccionado);
         });
         serviciosLista.appendChild(card);
       });
     }
-
     btnConfirmarServicio.addEventListener('click', async () => {
       if (!servicioSeleccionado) return;
       btnConfirmarServicio.disabled = true;
       btnConfirmarServicio.textContent = 'Solicitando…';
-      // Antes de pasar al seguimiento se termina de registrar este dispositivo para los avisos (máx. 6 s)
       if (promesaPushPasajero) {
         try { await Promise.race([promesaPushPasajero, new Promise((r) => setTimeout(r, 6000))]); } catch (e) {}
       }
       await solicitarViaje(servicioSeleccionado);
     });
-
-    /* ============================ SOLICITAR VIAJE ============================ */
     async function solicitarViaje(servicio) {
-      // Precio ofertado por el pasajero (por defecto, la tarifa sugerida)
       const ofertaFinal = redondearOferta(servicio.oferta || servicio.tarifa);
       const registro = {
         pasajero_id: usuarioActual ? (usuarioActual.id || usuarioActual.Id) : PASAJERO_ID_PRUEBA,
@@ -3276,7 +3078,6 @@
         duracion_min: duracionMin || Math.max(3, Math.round(distanciaKm * 2.5)),
         estado: 'solicitado'
       };
-      // Datos de la negociación (columnas de topdrive_ofertas.sql); si aún no existen se guarda el viaje sin ellas
       const datosOferta = {
         tarifa_sugerida: servicio.tarifa,
         oferta_pasajero: ofertaFinal,
@@ -3284,20 +3085,17 @@
         ofertas_ronda: 1,
         oferta_actualizada_en: new Date().toISOString()
       };
-
       let { data, error } = await db.from('viajes').insert([Object.assign({}, registro, datosOferta)]).select();
       if (error && errorDeColumna(error)) {
         console.warn('Ofertas: faltan columnas en viajes (ejecuta topdrive_ofertas.sql). Se guarda el viaje sin datos de negociación.');
         ({ data, error } = await db.from('viajes').insert([registro]).select());
       }
-
       if (error) {
         mostrarToast('Error: ' + error.message, '!');
         btnConfirmarServicio.disabled = false;
         btnConfirmarServicio.textContent = 'Ofertar ' + fmtMXN(ofertaFinal) + ' · ' + servicio.etiqueta;
         return;
       }
-
       mostrarToast(servicio.etiqueta + ' solicitado · Oferta de ' + fmtMXN(ofertaFinal));
       cerrarPanelServicios();
       if (data && data.length) {
@@ -3306,13 +3104,9 @@
         window.location.href = 'viaje.html?id=' + data[0].id + '&rol=pasajero';
       }
     }
-
-    /* ============================ PANEL CONDUCTOR ============================ */
     const idConductorActual = () => usuarioActual
       ? (usuarioActual.conductor_id || usuarioActual.id || usuarioActual.Id)
       : CONDUCTOR_ID_PRUEBA;
-
-    // Viajes que ESTE conductor rechazó (siguen visibles para los demás conductores)
     function rechazadosDelConductor() {
       const todo = lsJSON(K_RECHAZADOS);
       const lista = todo && typeof todo === 'object' ? todo[String(idConductorActual())] : null;
@@ -3327,7 +3121,6 @@
       todo[k] = lista.slice(-300);
       lsSet(K_RECHAZADOS, JSON.stringify(todo));
     }
-
     function tiempoRelativo(ts) {
       if (!ts) return 'Reciente';
       const seg = Math.max(0, Math.round((Date.now() - ts) / 1000));
@@ -3337,23 +3130,16 @@
       const h = Math.round(min / 60);
       return 'Hace ' + h + ' h';
     }
-
     const SVG_DISTANCIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>';
     const SVG_RELOJ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
     const SVG_RECHAZAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     const SVG_CONTRAOFERTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V7"/><path d="M4 10l3-3 3 3"/><path d="M17 7v10"/><path d="M14 14l3 3 3-3"/></svg>';
-
-    /* ---------- DATOS DEL PASAJERO QUE SOLICITA (FOTO, NOMBRE Y CALIFICACIÓN) ---------- */
     const cachePasajeros = new Map();
-
     function promedioCalificaciones(valores) {
       const nums = (valores || []).map(Number).filter((n) => !isNaN(n) && n > 0);
       if (!nums.length) return null;
       return { promedio: nums.reduce((a, b) => a + b, 0) / nums.length, total: nums.length };
     }
-
-    // Detecta qué columnas tiene realmente la tabla 'calificaciones' (una sola vez) para no pedir columnas
-    // que no existen: PostgREST responde 400 y el navegador lo muestra como error rojo en la consola.
     let esquemaCalifPromesa = null, esquemaCalifTs = 0, esquemaCalifFijo = false;
     function esquemaCalificaciones() {
       if (esquemaCalifPromesa && (esquemaCalifFijo || Date.now() - esquemaCalifTs < 60000)) return esquemaCalifPromesa;
@@ -3363,16 +3149,13 @@
         try {
           const r = await db.from('calificaciones').select('*').limit(1);
           if (!r.error && r.data && r.data.length) columnas = Object.keys(r.data[0]);
-        } catch (e) { /* tabla no accesible: se omite */ }
-        esquemaCalifFijo = columnas.length > 0; // si la tabla está vacía se vuelve a revisar al minuto
+        } catch (e) {}
+        esquemaCalifFijo = columnas.length > 0;
         return columnas;
       })();
       return esquemaCalifPromesa;
     }
-
-    // Busca la calificación del pasajero (la que se registra en viaje.html)
     async function calificacionDePasajero(id, filaUsuario) {
-      // 1) Columna directa en la tabla usuarios
       if (filaUsuario) {
         const directas = ['calificacion', 'calificacion_pasajero', 'rating', 'puntuacion', 'estrellas', 'promedio_calificacion'];
         for (let i = 0; i < directas.length; i++) {
@@ -3380,7 +3163,6 @@
           if (!isNaN(v) && v > 0) return { promedio: v, total: Number(filaUsuario.total_calificaciones || filaUsuario.num_calificaciones || 0) };
         }
       }
-      // 2) Tabla de calificaciones: solo se consultan las columnas que existen de verdad
       const columnasTabla = await esquemaCalificaciones();
       if (columnasTabla.length) {
         const columnasId = ['pasajero_id', 'usuario_id', 'calificado_id'].filter((c) => columnasTabla.includes(c));
@@ -3391,10 +3173,9 @@
             const vals = r.data.map((f) => f.calificacion ?? f.estrellas ?? f.puntuacion ?? f.rating ?? f.valor ?? f.puntaje);
             const p = promedioCalificaciones(vals);
             if (p) return p;
-          } catch (e) { /* siguiente columna */ }
+          } catch (e) {}
         }
       }
-      // 3) Calificaciones guardadas dentro de la tabla viajes
       try {
         const r = await db.from('viajes').select('*').eq('pasajero_id', id).limit(200);
         if (!r.error && r.data && r.data.length) {
@@ -3405,7 +3186,6 @@
       } catch (e) {}
       return null;
     }
-
     async function obtenerPasajero(id) {
       if (id === null || id === undefined || id === '' || !db) return null;
       const k = String(id);
@@ -3428,13 +3208,11 @@
       cachePasajeros.set(k, promesa);
       return promesa;
     }
-
     function estrellasHTML(valor) {
       let h = '';
       for (let i = 1; i <= 5; i++) h += '<i class="' + (valor >= i - 0.35 ? 'on' : '') + '">★</i>';
       return h;
     }
-
     function pintarPasajeroEnTarjeta(caja, info) {
       if (!caja) return;
       if (!info) {
@@ -3460,14 +3238,12 @@
       const img = caja.querySelector('.vp-foto');
       if (img) img.addEventListener('error', function () { this.src = avatarPorDefecto(info.nombre); });
     }
-
     function crearTarjetaViaje(viaje, esNuevo, indice) {
       const clave = normalizarClaveServicio(viaje.tipo_servicio || viaje.nombre_servicio) || 'default';
       const distNum = Number(viaje.distancia_km || 0);
       const duracionEst = viaje.duracion_min || Math.max(3, Math.round(distNum * 2.5));
       const creado = fechaDeViaje(viaje);
       const ts = creado ? creado.getTime() : 0;
-
       const card = document.createElement('div');
       card.className = 'tarjeta-viaje entrada' + (esNuevo ? ' nuevo' : '');
       card.dataset.id = String(viaje.id);
@@ -3505,19 +3281,15 @@
           '<div class="contraoferta-estado oculto"></div>' +
           '<button type="button" class="btn-rechazar">' + SVG_RECHAZAR + ' Rechazar viaje</button>' +
         '</div>';
-
       card._viaje = viaje;
       card.querySelector('.btn-aceptar-viaje').addEventListener('click', () => aceptarViaje(viaje));
       card.querySelector('.btn-contraofertar').addEventListener('click', () => abrirContraoferta(card));
       card.querySelector('.btn-rechazar').addEventListener('click', () => rechazarViaje(viaje, card));
       pintarEstadoContraoferta(card);
-
-      // Carga asíncrona de la foto, el nombre y la calificación del pasajero
       const cajaPasajero = card.querySelector('.viaje-pasajero');
       Promise.resolve(obtenerPasajero(viaje.pasajero_id))
         .then((info) => pintarPasajeroEnTarjeta(cajaPasajero, info))
         .catch(() => pintarPasajeroEnTarjeta(cajaPasajero, null));
-
       if (esNuevo) {
         setTimeout(() => {
           card.classList.remove('nuevo');
@@ -3527,7 +3299,6 @@
       }
       return card;
     }
-
     function pintarEstadoLista() {
       const etiqueta = claveServicioConductor ? etiquetaServicio(claveServicioConductor) : 'tu categoría';
       const n = contSolicitudes.querySelectorAll('.tarjeta-viaje:not(.saliendo):not(.cancelada)').length;
@@ -3546,8 +3317,6 @@
         if (vacio) vacio.remove();
       }
     }
-
-    // Avisa al conductor que el pasajero canceló la solicitud que tenía en su lista
     function marcarViajeCancelado(el) {
       if (!el || el.classList.contains('cancelada')) return;
       el.classList.remove('nuevo');
@@ -3570,7 +3339,6 @@
         setTimeout(() => { el.remove(); pintarEstadoLista(); }, 520);
       }, 6000);
     }
-
     function rechazarViaje(viaje, card) {
       guardarRechazo(viaje.id);
       card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
@@ -3581,58 +3349,40 @@
       setTimeout(() => { card.remove(); pintarEstadoLista(); }, 520);
       pintarEstadoLista();
     }
-
     async function cargarViajesSolicitados() {
       if (modoActual !== 'conductor' || !db) return;
-
-      // Si el conductor está inactivo, no debe cargar ni recibir nada
       if (!conductorActivo) {
         renderizarConductorInactivo();
         return;
       }
-
       const etiqueta = claveServicioConductor ? etiquetaServicio(claveServicioConductor) : 'tu categoría';
       const primera = (viajesIdsVistos === null);
       const miSeq = ++seqViajes;
-
       if (primera) {
         statusConductor.textContent = 'Buscando solicitudes de ' + etiqueta + '…';
         contSolicitudes.innerHTML = '<div class="cargando"><div class="loading-pulse"><span></span><span></span><span></span></div>Cargando viajes pendientes…</div>';
       }
-
       const { data, error } = await db.from('viajes').select('*')
         .eq('estado', 'solicitado').order('id', { ascending:false });
-
-      if (miSeq !== seqViajes || !conductorActivo) return; // llegó una respuesta más nueva
-
+      if (miSeq !== seqViajes || !conductorActivo) return;
       if (error) {
         statusConductor.textContent = 'Error al cargar viajes: ' + error.message;
         contSolicitudes.innerHTML = '';
         return;
       }
-
       let viajes = data || [];
-
-      // Filtrado estricto: El conductor SOLO recibe los viajes que correspondan a su servicio inscrito
       if (claveServicioConductor) {
         viajes = viajes.filter(v => normalizarClaveServicio(v.tipo_servicio || v.nombre_servicio) === claveServicioConductor);
       }
-
-      // Excluir los viajes que este conductor ya rechazó (los demás conductores los siguen viendo)
       const rechazados = new Set(rechazadosDelConductor());
       viajes = viajes.filter(v => !rechazados.has(String(v.id)));
-
       const ids = new Set(viajes.map(v => String(v.id)));
       const nuevos = primera ? [] : viajes.filter(v => !viajesIdsVistos.has(String(v.id)));
       const idsNuevos = new Set(nuevos.map(v => String(v.id)));
       viajesIdsVistos = ids;
-
-      // Actualización sin parpadeo: se conservan tarjetas existentes y solo se animan las nuevas
       Array.from(contSolicitudes.children).forEach((el) => {
         if (!el.classList.contains('tarjeta-viaje')) el.remove();
       });
-
-      // Tarjetas que ya no están pendientes: si fueron canceladas por el pasajero, se notifica al conductor
       const perdidas = Array.from(contSolicitudes.querySelectorAll(':scope > .tarjeta-viaje')).filter((el) =>
         !el.classList.contains('saliendo') && !el.classList.contains('cancelada') && !ids.has(el.dataset.id));
       if (perdidas.length) {
@@ -3646,42 +3396,35 @@
           if (/cancel|anul/.test(estados.get(el.dataset.id) || '')) marcarViajeCancelado(el);
         });
       }
-
       const existentes = new Map();
       Array.from(contSolicitudes.querySelectorAll(':scope > .tarjeta-viaje')).forEach((el) => {
         if (el.classList.contains('saliendo') || el.classList.contains('cancelada')) return;
         if (!ids.has(el.dataset.id)) el.remove();
         else existentes.set(el.dataset.id, el);
       });
-
       let ref = contSolicitudes.firstElementChild;
       viajes.forEach((viaje, i) => {
         const id = String(viaje.id);
         let el = existentes.get(id);
         if (!el) el = crearTarjetaViaje(viaje, idsNuevos.has(id), primera ? i : 0);
-        else actualizarOfertaTarjeta(el, viaje); // Si el pasajero cambió su oferta, la tarjeta se actualiza en vivo
+        else actualizarOfertaTarjeta(el, viaje);
         if (el === ref) ref = ref.nextElementSibling;
         else contSolicitudes.insertBefore(el, ref);
       });
-
       pintarEstadoLista();
       refrescarMisContraofertas();
-
       if (nuevos.length) {
-        avisarViajesNuevos(nuevos.map(v => v.id)); // Sonido TOPDRIVE (una sola vez por viaje)
-        notificarViajesNuevosSistema(nuevos);      // Notificación en la barra del móvil si la app no está a la vista
+        avisarViajesNuevos(nuevos.map(v => v.id));
+        notificarViajesNuevosSistema(nuevos);
         mostrarToast(nuevos.length === 1 ? 'Nueva solicitud de viaje' : nuevos.length + ' nuevas solicitudes de viaje', '+');
-        mostrarAlertaOferta(nuevos[0], 'nueva');   // Alerta en vivo con la oferta del pasajero
+        mostrarAlertaOferta(nuevos[0], 'nueva');
         try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
       }
     }
-
     async function aceptarViaje(viaje) {
       const conductorId = usuarioActual ? (usuarioActual.conductor_id || usuarioActual.id || usuarioActual.Id) : CONDUCTOR_ID_PRUEBA;
-      // Solo se acepta si el viaje sigue pendiente (evita pisar un viaje que el pasajero ya acordó con otro conductor)
       const { data, error } = await db.from('viajes')
         .update({ estado:'aceptado', conductor_id: conductorId }).eq('id', viaje.id).eq('estado', 'solicitado').select('id');
-
       if (error) { mostrarToast('Error al aceptar viaje: ' + error.message, '!'); return; }
       if (!data || !data.length) {
         mostrarToast('Este viaje ya no está disponible', '!');
@@ -3691,29 +3434,20 @@
       mostrarToast('¡Viaje aceptado con éxito!');
       window.location.href = 'viaje.html?id=' + viaje.id + '&rol=conductor';
     }
-
-    /* ============================ OFERTAS Y CONTRAOFERTAS (ESTILO INDRIVER) ============================
-       - El pasajero propone su precio sobre la tarifa sugerida (botones subir / bajar y valores rápidos por rango).
-       - El conductor ve la oferta en vivo (alerta + tarjeta) y puede aceptarla o enviar una contraoferta.
-       - El pasajero ve las contraofertas en vivo y puede aceptarlas, rechazarlas o volver a ofertar.
-       - Supabase: columnas nuevas en 'viajes' + tabla 'ofertas_viaje' (ver topdrive_ofertas.sql).
-    ============================================================================================ */
-    const OFERTA_MIN_FACTOR = 0.7;   // El pasajero puede ofertar hasta un 30 % por debajo de la tarifa sugerida
-    const OFERTA_MAX_FACTOR = 3;     // Tope: 3 veces la tarifa sugerida
+    /* ============================ OFERTAS Y CONTRAOFERTAS (ESTILO INDRIVER) ============================ */
+    const OFERTA_MIN_FACTOR = 0.7;
+    const OFERTA_MAX_FACTOR = 3;
     const K_CONTRAOFERTAS = 'topdrive_mis_contraofertas';
-    let tablaOfertasOk = true;       // false si aún no se ejecutó topdrive_ofertas.sql
+    let tablaOfertasOk = true;
     let ctrlOfertaPasajero = null;
     let alertaOfertaTimer = null;
     let redirigiendoContraoferta = false;
-    const misContraofertas = new Map(); // viaje_id → { id, monto, estado } (contraofertas de ESTE conductor)
-
+    const misContraofertas = new Map();
     const fmtMXN = (v) => '$' + Number(v || 0).toFixed(2) + ' MXN';
     const redondearOferta = (v) => Math.round(Number(v || 0) * 100) / 100;
     const textoError = (e) => String((e && e.message) || '') + ' ' + String((e && e.code) || '');
     const errorDeColumna = (e) => !!e && /column|schema cache|PGRST204|42703/i.test(textoError(e));
     const errorDeTabla = (e) => !!e && /does not exist|could not find the table|relation|PGRST205|42P01/i.test(textoError(e));
-
-    // Paso de subida / bajada según el rango de precio
     function pasoOferta(base) {
       const b = Number(base || 0);
       if (b < 50) return 5;
@@ -3727,8 +3461,6 @@
     }
     const sugeridaDeViaje = (v) => { const s = Number(v && v.tarifa_sugerida); return s > 0 ? s : Number((v && v.tarifa) || 0); };
     const ofertaDeViaje = (v) => { const t = Number(v && v.tarifa); return t > 0 ? t : Number((v && v.oferta_pasajero) || 0); };
-
-    // Valores rápidos del pasajero: rangos alrededor de la tarifa sugerida
     function chipsPasajero(sug, lim) {
       const vistos = new Set(), chips = [];
       [0.8, 0.9, 1, 1.1, 1.2, 1.35].forEach((f) => {
@@ -3741,7 +3473,6 @@
       });
       return chips;
     }
-    // Valores rápidos del conductor: subidas sobre la oferta del pasajero
     function chipsConductor(oferta, sug, lim) {
       const paso = pasoOferta(oferta), vistos = new Set(), chips = [];
       const candidatos = [1, 2, 3, 4].map((n) => ({ v: Math.round(oferta + paso * n), sub: null }));
@@ -3754,8 +3485,6 @@
       });
       return chips;
     }
-
-    // Control reutilizable: [−] [$ monto] [+] + valores rápidos + nivel de la oferta
     function crearControlOferta(op) {
       const wrap = document.createElement('div');
       wrap.innerHTML =
@@ -3771,7 +3500,6 @@
       const nivel = wrap.querySelector('.oferta-nivel');
       const btnMenos = wrap.querySelector('[data-d="-1"]'), btnMas = wrap.querySelector('[data-d="1"]');
       let valor = redondearOferta(op.valor);
-
       function pintarNivel(v) {
         if (!nivel) return;
         const s = Number(op.sugerida);
@@ -3783,7 +3511,6 @@
         else if (pct === 0) { nivel.classList.add('justo'); nivel.textContent = 'Tarifa sugerida: aceptación más rápida.'; }
         else { nivel.classList.add('alto'); nivel.textContent = '+' + pct + '% sobre la sugerida: los conductores la aceptarán más rápido.'; }
       }
-
       const ctrl = {
         el: wrap,
         get valor() { return valor; },
@@ -3799,7 +3526,6 @@
           if (op.alCambiar) op.alCambiar(ctrl.valido() ? v : null);
         }
       };
-
       (op.chips || []).forEach((c) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'oferta-chip'; b.dataset.v = String(c.valor);
@@ -3808,7 +3534,6 @@
         chips.appendChild(b);
       });
       if (!chips.children.length) chips.remove();
-
       btnMenos.addEventListener('click', () => ctrl.fijar(valor - pasoOferta(valor)));
       btnMas.addEventListener('click', () => ctrl.fijar(valor + pasoOferta(valor)));
       input.addEventListener('input', () => ctrl.fijar(parseFloat(String(input.value).replace(',', '.')) || 0, true));
@@ -3816,8 +3541,6 @@
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
       return ctrl;
     }
-
-    /* ---------- PASAJERO: oferta inicial en el panel de servicios ---------- */
     function abrirOfertaPasajero(servicio) {
       const box = $('oferta-pasajero-box');
       if (!box || !servicio) return;
@@ -3843,14 +3566,11 @@
       box.classList.remove('oculto');
       ctrlOfertaPasajero.fijar(sug);
     }
-
     function cerrarOfertaPasajero() {
       const box = $('oferta-pasajero-box');
       if (box) { box.classList.add('oculto'); box.innerHTML = ''; }
       ctrlOfertaPasajero = null;
     }
-
-    // Guarda cada oferta del pasajero en el historial de la negociación
     async function registrarOfertaHistorial(viajeId, monto, sugerida, pasajeroId) {
       if (!db || !tablaOfertasOk || viajeId === null || viajeId === undefined) return;
       try {
@@ -3862,8 +3582,6 @@
         if (error && errorDeTabla(error)) { tablaOfertasOk = false; console.warn('Ofertas: falta la tabla ofertas_viaje (ejecuta topdrive_ofertas.sql).'); }
       } catch (e) {}
     }
-
-    /* ---------- CONDUCTOR: oferta en la tarjeta, contraoferta y alerta en vivo ---------- */
     function htmlOfertaTarjeta(viaje) {
       const of = ofertaDeViaje(viaje), sug = sugeridaDeViaje(viaje);
       const tieneSug = Number(viaje.tarifa_sugerida) > 0;
@@ -3874,7 +3592,6 @@
           ? 'Sugerida ' + fmtMXN(sug) + '<br><b>' + (dif > 0 ? '+' : '') + dif + '%</b>'
           : '<b>Precio ofertado</b>') + '</div></div>';
     }
-
     function actualizarOfertaTarjeta(el, viaje) {
       if (!el || !viaje) return;
       el._viaje = viaje;
@@ -3902,7 +3619,6 @@
       }
       pintarEstadoContraoferta(el);
     }
-
     function mostrarAlertaOferta(viaje, tipo) {
       const caja = $('alerta-oferta');
       if (!caja || !viaje || modoActual !== 'conductor' || !conductorActivo) return;
@@ -3938,7 +3654,6 @@
       clearTimeout(alertaOfertaTimer);
       alertaOfertaTimer = setTimeout(cerrar, segundos * 1000);
     }
-
     function abrirContraoferta(card) {
       const viaje = card && card._viaje;
       const panel = card && card.querySelector('.contraoferta-panel');
@@ -3970,7 +3685,6 @@
       panel.classList.remove('oculto');
       ctrl.fijar(ctrl.valor);
     }
-
     function guardarMisContraofertas() {
       try { sessionStorage.setItem(K_CONTRAOFERTAS, JSON.stringify(Array.from(misContraofertas.entries()).slice(-50))); } catch (e) {}
     }
@@ -3980,7 +3694,6 @@
         if (Array.isArray(a)) a.forEach((par) => { if (Array.isArray(par) && par.length === 2) misContraofertas.set(String(par[0]), par[1]); });
       } catch (e) {}
     })();
-
     async function enviarContraoferta(card, monto, btn) {
       const viaje = card && card._viaje;
       if (!db || !viaje || !usuarioActual) return;
@@ -3988,7 +3701,6 @@
       btn.textContent = 'Enviando…';
       const cid = String(idConductorActual());
       const ahora = new Date().toISOString();
-      // Una sola contraoferta vigente por conductor y viaje
       try {
         await db.from('ofertas_viaje').update({ estado: 'reemplazada' })
           .eq('viaje_id', String(viaje.id)).eq('conductor_id', cid).eq('autor', 'conductor').eq('estado', 'pendiente');
@@ -4015,7 +3727,6 @@
       const fila = data && data[0];
       misContraofertas.set(String(viaje.id), { id: fila ? fila.id : null, monto: Number(monto), estado: 'pendiente' });
       guardarMisContraofertas();
-      // Marca el viaje con contraoferta: dispara el tiempo real de 'viajes' que ya escucha el pasajero
       try {
         db.from('viajes').update({ negociacion_estado: 'contraoferta', oferta_actualizada_en: ahora })
           .eq('id', viaje.id).eq('estado', 'solicitado').then(() => {}, () => {});
@@ -4025,7 +3736,6 @@
       pintarEstadoContraoferta(card);
       mostrarToast('Contraoferta de ' + fmtMXN(monto) + ' enviada al pasajero');
     }
-
     function pintarEstadoContraoferta(card) {
       if (!card) return;
       const caja = card.querySelector('.contraoferta-estado');
@@ -4042,8 +3752,6 @@
         caja.innerHTML = '<span>El pasajero actualizó su oferta. Tu contraoferta de <b>' + fmtMXN(info.monto) + '</b> ya no aplica.</span>';
       }
     }
-
-    // Revisa en Supabase la respuesta del pasajero a las contraofertas de este conductor
     async function refrescarMisContraofertas() {
       if (!db || !tablaOfertasOk || modoActual !== 'conductor' || !usuarioActual || redirigiendoContraoferta) return;
       const cid = String(idConductorActual());
@@ -4058,7 +3766,7 @@
       let cambio = false;
       ultimas.forEach((o, k) => {
         const prev = misContraofertas.get(k);
-        if (!prev) return; // solo las contraofertas enviadas desde este dispositivo en esta sesión
+        if (!prev) return;
         if (prev.estado === o.estado && Number(prev.id) === Number(o.id)) return;
         cambio = true;
         misContraofertas.set(k, { id: o.id, monto: Number(o.monto), estado: o.estado });
@@ -4079,11 +3787,8 @@
         contSolicitudes.querySelectorAll(':scope > .tarjeta-viaje').forEach(pintarEstadoContraoferta);
       }
     }
-
-    /* ---------- PASAJERO: negociación en vivo (contraofertas de los conductores) ---------- */
     let negoViajeId = null, negoConsultando = false, ctrlReoferta = null, negoFirma = '', negoOfertaPintada = null, negoPrimera = true;
     const contraofertasVistas = new Set();
-
     function construirNegociacion(caja, viaje) {
       const sug = sugeridaDeViaje(viaje), lim = limitesOferta(sug), actual = ofertaDeViaje(viaje);
       caja.innerHTML =
@@ -4113,7 +3818,6 @@
       negoOfertaPintada = actual;
       negoPrimera = true;
     }
-
     async function renderNegociacionPasajero(viaje) {
       const caja = $('negociacion-pasajero');
       if (!caja) return;
@@ -4124,7 +3828,6 @@
       }
       const id = String(viaje.id);
       if (negoViajeId !== id || !caja.firstChild) { construirNegociacion(caja, viaje); negoViajeId = id; }
-      // Cabecera: oferta vigente
       const actual = ofertaDeViaje(viaje);
       const m = caja.querySelector('.nego-actual-monto');
       if (m) m.textContent = fmtMXN(actual);
@@ -4134,7 +3837,6 @@
         if (ctrlReoferta && document.activeElement !== input) ctrlReoferta.fijar(actual);
       }
       caja.classList.remove('oculto');
-
       const cont = caja.querySelector('.nego-lista');
       if (!tablaOfertasOk || !db) {
         if (cont && !cont.firstChild) cont.innerHTML = '<div class="nego-vacio">Tu oferta está visible para los conductores. (Para ver contraofertas ejecuta topdrive_ofertas.sql en Supabase).</div>';
@@ -4154,7 +3856,6 @@
         negoConsultando = false;
       }
     }
-
     function pintarContraofertas(caja, viaje, filas) {
       const cont = caja.querySelector('.nego-lista');
       if (!cont) return;
@@ -4168,7 +3869,6 @@
       negoPrimera = false;
       if (firma === negoFirma && cont.firstChild) return;
       negoFirma = firma;
-
       if (!lista.length) {
         cont.innerHTML = '<div class="nego-vacio"><span class="loading-pulse"><span></span><span></span><span></span></span>' +
           '<span>Tu oferta está visible para los conductores. Aquí verás sus contraofertas en vivo.</span></div>';
@@ -4204,7 +3904,6 @@
           { forzar: false, tag: 'topdrive-contra-' + o.id, viaje_id: viaje.id, tipo: 'contraoferta' });
       }
     }
-
     async function reofertarPasajero(viaje, monto, btn) {
       if (!db || !viaje) return;
       monto = redondearOferta(monto);
@@ -4221,7 +3920,6 @@
       if (tablaOfertasOk) {
         try {
           await db.from('ofertas_viaje').update({ estado: 'reemplazada' }).eq('viaje_id', String(viaje.id)).eq('autor', 'pasajero').eq('estado', 'pendiente');
-          // Las contraofertas iguales o menores a la nueva oferta ya no tienen sentido
           await db.from('ofertas_viaje').update({ estado: 'reemplazada' }).eq('viaje_id', String(viaje.id)).eq('autor', 'conductor').eq('estado', 'pendiente').lte('monto', monto);
         } catch (e) {}
         await registrarOfertaHistorial(viaje.id, monto, sugeridaDeViaje(actualizado), actualizado.pasajero_id);
@@ -4230,7 +3928,6 @@
       negoFirma = '';
       renderNegociacionPasajero(viajeActivoPasajero || actualizado);
     }
-
     async function aceptarContraoferta(oferta, viaje, btn) {
       if (!db || !oferta || !viaje) return;
       btn.disabled = true;
@@ -4249,7 +3946,6 @@
       renderNegociacionPasajero(null);
       await verificarViajeEnProgresoUsuario();
     }
-
     async function rechazarContraoferta(oferta, card, btn) {
       if (!db || !oferta) return;
       btn.disabled = true;
@@ -4260,8 +3956,6 @@
       mostrarToast('Contraoferta rechazada', '×');
       if (viajeActivoPasajero) renderNegociacionPasajero(viajeActivoPasajero);
     }
-
-    /* ---------- Tiempo real de ofertas (tabla ofertas_viaje) ---------- */
     function suscribirRealtimeOfertas() {
       if (!db || !db.channel) return;
       try {
@@ -4274,8 +3968,6 @@
       } catch (e) {}
     }
     document.addEventListener('DOMContentLoaded', suscribirRealtimeOfertas);
-
-    /* ============================ TIEMPO REAL ============================ */
     function suscribirRealtime() {
       if (!db || !db.channel) return;
       db.channel('public:viajes')
@@ -4286,21 +3978,16 @@
         })
         .subscribe();
     }
-
-    /* ============================ ARRANQUE Y SINCRONIZACIÓN ============================ */
     document.addEventListener('DOMContentLoaded', () => {
       inicializarTema();
       cargarGoogleMaps();
-      registrarServiceWorker(); // Habilita notificaciones push y la instalación como app
+      registrarServiceWorker();
       suscribirRealtime();
       verificarSesionGuardada();
-
-      // Sincronización al regresar a la pestaña o ventana desde viaje.html
       window.addEventListener('focus', () => {
         verificarViajeEnProgresoUsuario();
         if (modoActual === 'conductor' && conductorActivo) cargarViajesSolicitados();
       });
-
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
           if (modoActual === 'conductor') sincronizarEstadoConductorDB();
@@ -4308,10 +3995,6 @@
           if (modoActual === 'conductor' && conductorActivo) cargarViajesSolicitados();
         }
       });
-
-      // Al volver desde viaje.html con el botón "atrás" (página restaurada de caché): sincronizar al instante
-      // Al cerrar o salir de la página el conductor deja de contarse como activo (se reactiva solo al volver),
-      // EXCEPTO si tiene notificaciones push activas: entonces sigue ACTIVO y recibirá los viajes como notificación.
       window.addEventListener('pagehide', () => {
         if (!usuarioActual || modoActual !== 'conductor' || usuarioActual.id == null) return;
         if (pushSuscrito) return;
@@ -4323,28 +4006,20 @@
           });
         } catch (e) {}
       });
-
       window.addEventListener('pageshow', () => {
         if (modoActual === 'conductor') sincronizarEstadoConductorDB();
         verificarViajeEnProgresoUsuario();
         if (modoActual === 'conductor' && conductorActivo) cargarViajesSolicitados();
       });
-
-      // Polling ligero en segundo plano para garantizar sincronización en tiempo real
       setInterval(() => {
         if (!document.hidden) {
           verificarViajeEnProgresoUsuario();
-          // Respaldo al tiempo real: el conductor ve nuevas solicitudes y cancelaciones sin recargar
           if (modoActual === 'conductor' && conductorActivo) cargarViajesSolicitados();
         }
       }, 3500);
-
-      // Latido: informa a Supabase que el conductor sigue en línea
       setInterval(() => {
         if (modoActual === 'conductor' && conductorActivo) sincronizarEstadoConductorDB();
       }, LATIDO_CONDUCTOR_MS);
-
-      // Actualiza el "hace X min" de las tarjetas de viaje del conductor
       setInterval(() => {
         document.querySelectorAll('[data-ts]').forEach((el) => {
           el.textContent = tiempoRelativo(Number(el.dataset.ts));
