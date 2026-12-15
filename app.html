@@ -444,6 +444,51 @@
     .menu-perfil-item .mi-ico svg{width:12px;height:12px}
     .menu-perfil-item .mi-chevron{width:13px;height:13px;margin-left:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1);opacity:.8}
     .menu-perfil-item[aria-expanded="true"] .mi-chevron{transform:rotate(180deg)}
+    /* BOLETIN DEL MENU DE PERFIL */
+    .menu-perfil-fila{display:flex;align-items:stretch;gap:8px;width:min(600px,calc(100vw - 28px))}
+    #menu-perfil .menu-perfil-fila > #menu-item-perfil{flex:none;animation-delay:.06s}
+    body:has(#btn-conductor-estado:not(.oculto)) #menu-perfil > #menu-item-mis-viajes.oculto + .menu-perfil-fila{
+      width:min(600px,calc(100vw - 132px))}
+    .menu-perfil-ticker{display:flex;align-items:center;flex:1 1 0;min-width:0;gap:7px;padding:0 7px 0 9px;overflow:hidden;
+      border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-bg-strong);color:var(--text-color);pointer-events:auto;
+      -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+      box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-highlight);
+      animation:tickerPerfilEntrada .34s cubic-bezier(.2,.8,.2,1) .08s both}
+    .ticker-perfil-etiqueta{flex:none;display:grid;place-items:center;height:22px;padding:0 7px;border-radius:999px;
+      background:var(--deep-blue);color:#121212;font-size:.56rem;font-weight:900;letter-spacing:.09em}
+    body:not(.dark-mode) .ticker-perfil-etiqueta{color:#fff}
+    .ticker-perfil-ventana{flex:1;min-width:0;overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 4px,#000 calc(100% - 10px),transparent);
+      mask-image:linear-gradient(90deg,transparent,#000 4px,#000 calc(100% - 10px),transparent)}
+    .ticker-perfil-ventana:focus-visible{outline:1px solid var(--deep-blue);outline-offset:-1px}
+    .ticker-perfil-pista,.ticker-perfil-grupo{display:flex;align-items:center;width:max-content}
+    .ticker-perfil-pista{animation:tickerPerfilCorrer 36s linear .55s infinite}
+    .ticker-perfil-grupo{flex:none}
+    .ticker-perfil-noticia{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 4px;white-space:nowrap;
+      font-size:.72rem;font-weight:600;letter-spacing:.01em}
+    .ticker-perfil-noticia strong{color:var(--deep-blue);font-weight:800}
+    .ticker-perfil-noticia::after{content:"";width:4px;height:4px;border-radius:50%;margin-left:8px;background:currentColor;opacity:.48}
+    .ticker-perfil-pausa{display:grid;place-items:center;flex:0 0 24px;align-self:stretch;margin:5px 0;border-radius:999px;
+      border:0;background:transparent;color:inherit;cursor:pointer}
+    .ticker-perfil-pausa:hover{background:var(--field-bg)}
+    .ticker-perfil-pausa:focus-visible{outline-offset:-2px}
+    .ticker-perfil-pausa svg{width:12px;height:12px}
+    .ticker-perfil-reanudar,.menu-perfil-ticker.pausado .ticker-perfil-detener{display:none}
+    .menu-perfil-ticker.pausado .ticker-perfil-reanudar{display:block}
+    .menu-perfil-ticker.pausado .ticker-perfil-pista{animation-play-state:paused}
+    @keyframes tickerPerfilEntrada{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes tickerPerfilCorrer{to{transform:translateX(-50%)}}
+    @media (hover:hover){.ticker-perfil-ventana:hover .ticker-perfil-pista{animation-play-state:paused}}
+    @media (max-width:359px){
+      .menu-perfil-ticker{gap:4px;padding:0 3px 0 6px}
+      .ticker-perfil-etiqueta{padding:0 4px;letter-spacing:.04em}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .menu-perfil-ticker,.ticker-perfil-pista{animation:none}
+      .ticker-perfil-grupo[aria-hidden="true"],.ticker-perfil-pausa{display:none}
+      .ticker-perfil-ventana{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+      .ticker-perfil-ventana::-webkit-scrollbar{display:none}
+    }
     /* SUBMENÚ SERVICIOS TOPDRIVE */
     @keyframes submenuItemIn{from{opacity:0;transform:translate(-14px,-8px) scale(.92)}to{opacity:1;transform:translate(0,0) scale(1)}}
     .submenu-servicios{display:grid;grid-template-rows:0fr;opacity:0;padding-left:16px;margin-top:-7px;pointer-events:none;
@@ -834,10 +879,31 @@
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
       <span class="mi-txt" id="txt-menu-mis-viajes">Mis viajes (En curso)</span>
     </button>
-    <button type="button" class="menu-perfil-item" id="menu-item-perfil">
-      <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-      <span class="mi-txt">Perfil</span>
-    </button>
+    <div class="menu-perfil-fila">
+      <button type="button" class="menu-perfil-item" id="menu-item-perfil">
+        <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+        <span class="mi-txt">Perfil</span>
+      </button>
+      <div class="menu-perfil-ticker" id="ticker-perfil" role="region" aria-label="Boletín de movilidad de ejemplo" title="Titulares ficticios, no son avisos reales">
+        <span class="ticker-perfil-etiqueta" aria-hidden="true">DEMO</span>
+        <div class="ticker-perfil-ventana" id="ticker-perfil-noticias" tabindex="0">
+          <div class="ticker-perfil-pista">
+            <div class="ticker-perfil-grupo">
+              <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
+              <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
+              <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
+              <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="ticker-perfil-pausa" aria-controls="ticker-perfil-noticias" aria-label="Pausar noticias" title="Pausar noticias">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="ticker-perfil-detener" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+            <path class="ticker-perfil-reanudar" d="M5 3l8 5-8 5z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
     <button type="button" class="menu-perfil-item" id="menu-item-historial">
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <span class="mi-txt">Historial de servicios</span>
@@ -2568,10 +2634,23 @@
     }
     $('cerrar-modal-video-servicio').addEventListener('click', cerrarModalVideoServicio);
     modalVideoServicio.addEventListener('click', (e) => { if (e.target === modalVideoServicio) cerrarModalVideoServicio(); });
+    const tickerPerfil = $('ticker-perfil');
+    const tickerPista = tickerPerfil.querySelector('.ticker-perfil-pista');
+    const tickerPausa = tickerPerfil.querySelector('.ticker-perfil-pausa');
+    // Una copia excluida de la lectura permite que el bucle siga sin saltos.
+    const tickerCopia = tickerPista.firstElementChild.cloneNode(true);
+    tickerCopia.setAttribute('aria-hidden', 'true');
+    tickerPista.appendChild(tickerCopia);
+    tickerPausa.addEventListener('click', () => {
+      const pausado = tickerPerfil.classList.toggle('pausado');
+      const texto = pausado ? 'Reanudar noticias' : 'Pausar noticias';
+      tickerPausa.setAttribute('aria-label', texto);
+      tickerPausa.title = texto;
+    });
     function abrirMenuPerfil() {
       menuPerfil.classList.remove('oculto');
       perfilSuperior.classList.add('activo');
-      menuPerfil.querySelectorAll(':scope > .menu-perfil-item').forEach((el) => {
+      menuPerfil.querySelectorAll(':scope > .menu-perfil-item, :scope > .menu-perfil-fila > .menu-perfil-item').forEach((el) => {
         el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
       });
     }
