@@ -420,8 +420,10 @@
       display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
     /* MENÚ FLOTANTE DEL PERFIL */
     @keyframes menuItemIn{from{opacity:0;transform:translate(-16px,-18px) scale(.55)}to{opacity:1;transform:translate(0,0) scale(1)}}
-    #fondo-menu-perfil{position:fixed;inset:0;z-index:9100;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}
-    #menu-perfil:not(.oculto) + #fondo-menu-perfil{opacity:.28}
+    #fondo-menu-perfil{position:fixed;inset:0;z-index:9100;background:transparent;pointer-events:none;
+      transition:background-color .22s ease,-webkit-backdrop-filter .22s ease,backdrop-filter .22s ease}
+    #menu-perfil:not(.oculto) + #fondo-menu-perfil{background-color:rgba(0,0,0,.40);
+      -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
     #perfil-superior.activo{z-index:9102}
     #menu-perfil{position:absolute;top:calc(68px + env(safe-area-inset-top));left:14px;z-index:9101;
       display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:none}
