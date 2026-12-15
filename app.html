@@ -420,9 +420,13 @@
       display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
     /* MENÚ FLOTANTE DEL PERFIL */
     @keyframes menuItemIn{from{opacity:0;transform:translate(-16px,-18px) scale(.55)}to{opacity:1;transform:translate(0,0) scale(1)}}
-    #menu-perfil{position:absolute;top:calc(68px + env(safe-area-inset-top));left:14px;z-index:3100;
+    #fondo-menu-perfil{position:fixed;inset:0;z-index:9100;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}
+    #menu-perfil:not(.oculto) + #fondo-menu-perfil{opacity:.28}
+    #perfil-superior.activo{z-index:9102}
+    #menu-perfil{position:absolute;top:calc(68px + env(safe-area-inset-top));left:14px;z-index:9101;
       display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:none}
     #menu-perfil.oculto{display:none!important}
+    @media (prefers-reduced-motion:reduce){#fondo-menu-perfil{transition:none}}
     .menu-perfil-item{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
       padding:8px 14px 8px 10px;border-radius:999px;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.02em;
       color:var(--text-color);background:var(--glass-bg-strong);border:1px solid var(--glass-border);
@@ -938,6 +942,7 @@
       <span class="mi-txt">Cerrar sesión</span>
     </button>
   </nav>
+  <div id="fondo-menu-perfil" aria-hidden="true"></div>
   <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
     <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
