@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#1d1d1d">
   <title>TOPDRIVE</title>
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @layer theme, base, components, utilities;
     @import "tailwindcss/theme.css" layer(theme);
     @import "tailwindcss/utilities.css" layer(utilities);
   </style>
-  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -33,6 +33,8 @@
       --modal-box-title:#1d1d1d;
       --legal-box-bg:rgba(244,246,248,.95);
       --legal-text-color:#2b2b2b;
+      --roles-abajo:calc(76px + env(safe-area-inset-bottom,0px)); --rol-alto:44px; --roles-separacion:6px;
+      --roles-alto:calc(var(--rol-alto) * 3 + var(--roles-separacion) * 2);
     }
     body.dark-mode{
       --bg-color:#1d1d1d; --card-bg:#262626; --text-color:#f6f6f6; --border-color:#3a3a3a;
@@ -54,7 +56,6 @@
     /* ANIMACIONES */
     @keyframes modalIn{from{opacity:0;transform:translate(-50%,calc(-50% + 18px)) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    @keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     @keyframes slideInLeft{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:translateX(0)}}
     @keyframes orbFloat{from{transform:translate(0,0)}to{transform:translate(-40px,50px)}}
     @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(254,215,0,.65)}70%{box-shadow:0 0 0 9px rgba(254,215,0,0)}100%{box-shadow:0 0 0 0 rgba(254,215,0,0)}}
@@ -64,8 +65,10 @@
     @keyframes opcionesAsomar{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
     @keyframes bounceArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
     /* BOTÓN TEMA */
-    .btn-theme-toggle{position:absolute;top:calc(60px + env(safe-area-inset-top));right:16px;z-index:3000;width:46px;height:46px;border-radius:50%;
-      display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;background:var(--glass-bg-strong);
+    .inicio-pie{position:absolute;left:16px;bottom:calc(28px + env(safe-area-inset-bottom,0px));width:min(338px,calc(100% - 32px));
+      display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px;pointer-events:none}
+    .btn-theme-toggle{position:relative;z-index:3000;width:46px;height:46px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;pointer-events:auto;background:var(--glass-bg-strong);
       border:1px solid rgba(254,215,0,.55);color:var(--text-color);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
       box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 4px rgba(254,215,0,.12);transition:transform .2s,box-shadow .2s,border-color .2s}
     .btn-theme-toggle:hover{transform:translateY(-1px) rotate(15deg);border-color:var(--primary-color);box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 6px rgba(254,215,0,.20)}
@@ -78,20 +81,18 @@
     .pantalla-inicio::after{content:none!important;display:none!important}
     .fx-scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:1;
       background:linear-gradient(90deg,transparent,var(--primary-color),transparent);opacity:.7;filter:blur(1px);animation:scan 9s linear infinite;pointer-events:none}
-    .video-fondo{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;filter:none;transition:opacity .6s ease-in-out}
+    .video-fondo{position:absolute;top:0;left:0;width:100%;height:100%;padding-inline:clamp(6px,2.5vw,24px);
+      object-fit:contain;object-position:center;z-index:-2;pointer-events:none;filter:none;transition:opacity .6s ease-in-out}
     .video-oscuro{opacity:0}.video-claro{opacity:1}
     body.dark-mode .video-oscuro{opacity:1}body.dark-mode .video-claro{opacity:0}
-    .inicio-features{position:absolute;top:calc(24px + env(safe-area-inset-top));left:16px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
-      animation:riseIn .7s .15s cubic-bezier(.2,.8,.2,1) backwards;text-shadow:0 1px 10px rgba(0,0,0,.65)}
-    .inicio-features span{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff!important}
-    .inicio-features span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary-color);box-shadow:0 0 8px var(--primary-color)}
-    .texto-subtitulo{position:absolute;top:auto;bottom:calc(50px + env(safe-area-inset-bottom));left:16px;z-index:2;color:#fff!important;font-size:.85rem;font-weight:600;letter-spacing:.08em;
+    .texto-subtitulo{position:relative;z-index:2501;color:#fff!important;font-size:clamp(.60rem,3.35vw,.85rem);font-weight:600;letter-spacing:.08em;
       text-shadow:0 1px 8px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;border-right:2px solid var(--primary-color);width:0;max-width:max-content;
       animation:mecanografiar 3s steps(30,end) forwards,parpadeoCursor .75s step-end infinite}
     /* ROLES */
-    .roles-container{position:absolute;left:16px;top:auto;bottom:calc(82px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;gap:7px;width:calc(100% - 32px);max-width:230px}
-    .tarjeta-rol{position:relative;display:flex;align-items:center;gap:8px;width:100%;height:46px;background:var(--field-bg);border:1px solid var(--field-border);
-      border-radius:12px;padding:7px 10px;cursor:pointer;color:var(--text-color);text-align:left;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    .roles-container{position:absolute;left:16px;bottom:var(--roles-abajo);z-index:2;display:flex;flex-direction:column;
+      gap:var(--roles-separacion);width:calc(100% - 32px);max-width:220px}
+    .tarjeta-rol{position:relative;display:flex;align-items:center;gap:8px;width:100%;height:var(--rol-alto);background:var(--field-bg);border:1px solid var(--field-border);
+      border-radius:16px;padding:5px 9px;cursor:pointer;color:var(--text-color);text-align:left;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
       box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 var(--glass-highlight);
       transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;animation:slideInLeft .65s cubic-bezier(.2,.8,.2,1) backwards}
     .tarjeta-rol:nth-child(1){animation-delay:.20s}.tarjeta-rol:nth-child(2){animation-delay:.34s}.tarjeta-rol:nth-child(3){animation-delay:.48s}
@@ -100,13 +101,19 @@
     .tarjeta-rol:hover,.tarjeta-rol:focus-visible{transform:translateY(-2px);border-color:var(--primary-color);box-shadow:0 12px 30px var(--glow),inset 0 0 0 1px rgba(254,215,0,.35)}
     .tarjeta-rol:hover::after{transform:translateX(4px) rotate(45deg)}
     .tarjeta-rol:active{transform:translateY(0) scale(.99)}
-    .rol-icon{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:9px;
+    .rol-icon{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border-radius:9px;
       background:linear-gradient(145deg,rgba(254,215,0,.22),rgba(254,215,0,.16));border:1px solid rgba(254,215,0,.38);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:var(--primary-color)}
     .rol-icon svg{width:17px;height:17px;stroke:var(--primary-color);fill:none}
     .rol-text{display:flex;flex-direction:column;gap:1px;min-width:0}
-    .rol-title{font-family:"Space Grotesk","Inter",sans-serif;font-size:.82rem;line-height:1.15;font-weight:700;letter-spacing:.01em;color:var(--text-color)}
-    .rol-desc{font-size:.62rem;line-height:1.15;color:var(--muted-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rol-title{font-family:"Space Grotesk","Inter",sans-serif;font-size:.84rem;line-height:1.15;font-weight:700;letter-spacing:.01em;color:var(--text-color)}
+    .rol-desc{font-size:.65rem;line-height:1.15;color:var(--muted-text)}
+    @media (max-height:440px) and (min-width:500px){
+      :root{--roles-alto:var(--rol-alto)}
+      .roles-container{flex-direction:row;max-width:650px}
+      .tarjeta-rol{flex:1 1 0;min-width:0}
+      .rol-desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    }
     /* PANELES / MODALES */
     .ui-panel{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:92%;max-width:420px;
       padding:22px 20px 20px;z-index:1000;text-align:center;
@@ -181,7 +188,8 @@
       box-shadow:0 0 0 3px rgba(254,215,0,.15),0 10px 30px rgba(0,0,0,.25);animation:fadeIn .4s ease both}
     #preview-foto{display:block;width:100%;height:100%;object-fit:cover}
     /* OPCIONES DE ROL */
-    .opciones-rol-bikar{position:absolute!important;left:16px!important;top:auto!important;bottom:calc(242px + env(safe-area-inset-bottom))!important;z-index:2601!important;
+    .opciones-rol-bikar{position:absolute!important;left:16px!important;top:auto!important;
+      bottom:calc(var(--roles-abajo) + var(--roles-alto) + 10px)!important;z-index:2601!important;
       display:flex!important;flex-direction:column!important;gap:10px!important;width:230px!important;background:transparent!important;
       border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
       visibility:hidden!important;pointer-events:none!important}
@@ -279,7 +287,7 @@
     .btn-abrir-politicas-main{font-size:.82rem;font-weight:700;color:var(--text-color)}
     .btn-abrir-politicas-sub{font-size:.68rem;color:var(--muted-text)}
     .politicas-flecha{font-size:.9rem;color:var(--primary-color);transition:transform .2s}
-    .btn-abrir-politicas:hover .politicas-flecha{transform:translateX(3px)}
+    .btn-abrir-politicas:hover .politicas-flecha{transform:translateX(4px)}
     /* CHECKBOX DE POLÍTICAS */
     .politicas-check-wrapper{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;
       background:rgba(254,215,0,.10);border:1px solid rgba(254,215,0,.28);cursor:pointer;user-select:none;transition:all .25s}
@@ -372,7 +380,10 @@
   </style>
 </head>
 <body class="dark-mode">
-  <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar Tema" aria-label="Cambiar tema"><span id="theme-icon">☀️</span></button>
+  <div class="inicio-pie">
+    <p class="texto-subtitulo">BIENVENIDOS! SELECCIONA TU ROL</p>
+    <button id="btn-theme-toggle" class="btn-theme-toggle" title="Cambiar Tema" aria-label="Cambiar tema"><span id="theme-icon">☀️</span></button>
+  </div>
   <!-- PANTALLA DE INICIO -->
   <div id="pantalla-inicio" class="pantalla-inicio">
     <video id="video-oscuro" class="video-fondo video-oscuro" autoplay loop muted playsinline>
@@ -382,8 +393,6 @@
       <source src="https://i.imgur.com/leuP3EC.mp4" type="video/mp4">
     </video>
     <div class="fx-scan" aria-hidden="true"></div>
-    <div class="inicio-features" aria-hidden="true"><span>Seguridad</span><span>Comodidad</span><span>Confianza</span></div>
-    <p class="texto-subtitulo">BIENVENIDOS! SELECCIONA TU ROL</p>
     <div class="roles-container">
       <button class="tarjeta-rol" onclick="seleccionarRol('pasajero')" aria-label="Ingresar como Pasajero">
         <span class="rol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
