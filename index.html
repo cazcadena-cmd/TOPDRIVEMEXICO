@@ -74,15 +74,14 @@
     .btn-theme-toggle:hover{transform:translateY(-1px) rotate(15deg);border-color:var(--primary-color);box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 6px rgba(254,215,0,.20)}
     /* PANTALLA DE INICIO */
     .pantalla-inicio{position:absolute;inset:0;z-index:2500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-      padding:24px 20px;text-align:center;overflow-x:hidden;overflow-y:auto;isolation:isolate;
-      background:url("images/topdrive-hero.jpg") center/cover no-repeat;
+      padding:0;text-align:center;overflow:hidden;isolation:isolate;background:#000;
       animation:fadeIn .6s ease both}
     .pantalla-inicio::before{content:none!important;display:none!important}
     .pantalla-inicio::after{content:none!important;display:none!important}
     .fx-scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:1;
       background:linear-gradient(90deg,transparent,var(--primary-color),transparent);opacity:.7;filter:blur(1px);animation:scan 9s linear infinite;pointer-events:none}
-    .video-fondo{position:absolute;top:0;left:0;width:100%;height:100%;padding-inline:clamp(6px,2.5vw,24px);
-      object-fit:contain;object-position:center;z-index:-2;pointer-events:none;filter:none;transition:opacity .6s ease-in-out}
+    .video-fondo{position:absolute;top:0;left:0;width:100vw;height:100dvh;object-fit:contain;object-position:center;
+      background:#000;z-index:-2;pointer-events:none;filter:none;transition:opacity .6s ease-in-out}
     .video-oscuro{opacity:0}.video-claro{opacity:1}
     body.dark-mode .video-oscuro{opacity:1}body.dark-mode .video-claro{opacity:0}
     .texto-subtitulo{position:relative;z-index:2501;color:#fff!important;font-size:clamp(.60rem,3.35vw,.85rem);font-weight:600;letter-spacing:.08em;
@@ -387,10 +386,10 @@
   <!-- PANTALLA DE INICIO -->
   <div id="pantalla-inicio" class="pantalla-inicio">
     <video id="video-oscuro" class="video-fondo video-oscuro" autoplay loop muted playsinline>
-      <source src="https://i.imgur.com/leuP3EC.mp4" type="video/mp4">
+      <source src="https://i.imgur.com/Nn1YD59.mp4" type="video/mp4">
     </video>
     <video id="video-claro" class="video-fondo video-claro" autoplay loop muted playsinline>
-      <source src="https://i.imgur.com/leuP3EC.mp4" type="video/mp4">
+      <source src="https://i.imgur.com/Nn1YD59.mp4" type="video/mp4">
     </video>
     <div class="fx-scan" aria-hidden="true"></div>
     <div class="roles-container">
