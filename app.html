@@ -409,6 +409,28 @@
     .loading-pulse span:nth-child(3){animation-delay:.4s}
     .cargando{padding:22px;text-align:center;color:var(--muted-text);font-size:.85rem}
     .cargando .loading-pulse{justify-content:center;margin-bottom:10px}
+    /* RADAR SIN TEXTO · SIN SOLICITUDES */
+    .radar-espera{position:relative;display:flex;align-items:center;justify-content:center;min-height:220px;padding:18px 0 10px;overflow:hidden}
+    .radar-espera-anillo{position:absolute;left:50%;top:50%;width:72px;height:72px;border:2px solid rgba(254,215,0,.55);border-radius:50%;
+      transform:translate(-50%,-50%);animation:radarEsperaAnillo 2.8s ease-out infinite}
+    .radar-espera-anillo.dos{animation-delay:.9s}
+    .radar-espera-anillo.tres{animation-delay:1.8s}
+    @keyframes radarEsperaAnillo{0%{width:72px;height:72px;opacity:.9}100%{width:196px;height:196px;opacity:0}}
+    .radar-espera-disco{position:relative;width:150px;height:150px;border-radius:50%;overflow:hidden;
+      background:radial-gradient(circle at 50% 42%,#2a2a2a 0%,#111 58%,#050505 100%);
+      border:2px solid rgba(254,215,0,.85);
+      box-shadow:0 0 0 6px rgba(254,215,0,.10),0 0 34px rgba(254,215,0,.28),inset 0 0 34px rgba(254,215,0,.16)}
+    .radar-espera-disco::before{content:"";position:absolute;inset:10px;border:1px solid rgba(254,215,0,.35);border-radius:50%}
+    .radar-espera-barrido{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(254,215,0,.34),transparent 70deg,transparent 360deg);
+      animation:radarEsperaGiro 3.2s linear infinite}
+    @keyframes radarEsperaGiro{to{transform:rotate(360deg)}}
+    .radar-espera-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);
+      border-radius:16px;object-fit:cover;background:#000;
+      box-shadow:0 0 0 3px rgba(254,215,0,.35),0 10px 24px rgba(0,0,0,.45)}
+    @media (prefers-reduced-motion:reduce){
+      .radar-espera-anillo,.radar-espera-barrido{animation:none}
+      .radar-espera-anillo{opacity:.35}
+    }
     /* Toast */
     #toast{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-20px);z-index:9000;
       padding:12px 20px;border-radius:14px;background:var(--glass-bg-strong);border:1px solid var(--glass-border);
@@ -1815,6 +1837,7 @@
       const etiqueta = claveServicioConductor ? etiquetaServicio(claveServicioConductor) : 'tu categoría';
       viajesIdsVistos = null;
       seqViajes++;
+      statusConductor.style.display = '';
       statusConductor.textContent = 'Estás inactivo. No recibirás solicitudes de viaje.';
       contSolicitudes.innerHTML =
         '<div class="conductor-inactivo-card">' +
@@ -3465,15 +3488,21 @@
       const n = contSolicitudes.querySelectorAll('.tarjeta-viaje:not(.saliendo):not(.cancelada)').length;
       let vacio = contSolicitudes.querySelector('.cargando');
       if (!n) {
-        statusConductor.textContent = 'Esperando solicitudes de ' + etiqueta + '…';
+        statusConductor.textContent = '';
+        statusConductor.style.display = 'none';
         if (!vacio) {
           vacio = document.createElement('div');
-          vacio.className = 'cargando';
           contSolicitudes.appendChild(vacio);
         }
-        vacio.innerHTML = '<div class="loading-pulse"><span></span><span></span><span></span></div>' +
-          'No hay solicitudes pendientes en este momento para <b>' + esc(etiqueta) + '</b>.<br>Te notificaremos en cuanto un pasajero solicite un viaje.';
+        vacio.className = 'cargando radar-espera';
+        vacio.innerHTML =
+          '<span class="radar-espera-anillo"></span>' +
+          '<span class="radar-espera-anillo dos"></span>' +
+          '<span class="radar-espera-anillo tres"></span>' +
+          '<span class="radar-espera-disco"><span class="radar-espera-barrido"></span>' +
+          '<img class="radar-espera-logo" src="icon-192.png" alt=""></span>';
       } else {
+        statusConductor.style.display = '';
         statusConductor.textContent = n + ' viaje(s) de ' + etiqueta + ' disponible(s)';
         if (vacio) vacio.remove();
       }
