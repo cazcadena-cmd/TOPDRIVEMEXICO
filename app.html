@@ -420,7 +420,7 @@
       background:radial-gradient(circle at 50% 42%,#2a2a2a 0%,#111 58%,#050505 100%);
       border:2px solid rgba(254,215,0,.85);
       box-shadow:0 0 0 6px rgba(254,215,0,.10),0 0 34px rgba(254,215,0,.28),inset 0 0 34px rgba(254,215,0,.16)}
-    .radar-espera-banner{flex:none;width:100%;min-height:38px;margin-top:2px}
+    .radar-espera-banner{flex:none;width:100%;height:48px;margin-top:2px}
     .radar-espera-disco::before{content:"";position:absolute;inset:10px;border:1px solid rgba(254,215,0,.35);border-radius:50%}
     .radar-espera-barrido{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(254,215,0,.34),transparent 70deg,transparent 360deg);
       animation:radarEsperaGiro 3.2s linear infinite}
@@ -478,20 +478,20 @@
     #menu-perfil .menu-perfil-fila > #menu-item-perfil{flex:none;animation-delay:.06s}
     body:has(#btn-conductor-estado:not(.oculto)) #menu-perfil > #menu-item-mis-viajes.oculto + .menu-perfil-fila{
       width:min(600px,calc(100vw - 132px))}
-    .menu-perfil-ticker{display:flex;align-items:center;flex:1 1 0;min-width:0;gap:7px;padding:0 7px 0 9px;overflow:hidden;
+    .menu-perfil-ticker{display:flex;align-items:center;flex:1 1 0;min-width:0;min-height:48px;gap:7px;padding:0 7px 0 9px;overflow:hidden;
       border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-bg-strong);color:var(--text-color);pointer-events:auto;
       -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
       box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-highlight);
       animation:tickerPerfilEntrada .34s cubic-bezier(.2,.8,.2,1) .08s both}
-    .ticker-perfil-etiqueta{flex:none;display:grid;place-items:center;height:22px;padding:0 7px;border-radius:999px;
-      background:var(--deep-blue);color:#121212;font-size:.56rem;font-weight:900;letter-spacing:.09em}
-    body:not(.dark-mode) .ticker-perfil-etiqueta{color:#fff}
     .ticker-perfil-ventana{flex:1;min-width:0;overflow:hidden;
       -webkit-mask-image:linear-gradient(90deg,transparent,#000 4px,#000 calc(100% - 10px),transparent);
       mask-image:linear-gradient(90deg,transparent,#000 4px,#000 calc(100% - 10px),transparent)}
     .ticker-perfil-ventana:focus-visible{outline:1px solid var(--deep-blue);outline-offset:-1px}
     .ticker-perfil-pista,.ticker-perfil-grupo{display:flex;align-items:center;width:max-content}
-    .ticker-perfil-pista{animation:tickerPerfilCorrer 36s linear .55s infinite}
+    .ticker-perfil-pista{animation:tickerPerfilCorrer 24s linear infinite}
+    .radar-espera-banner .ticker-perfil-ventana:hover .ticker-perfil-pista,
+    .banner-pasajero .ticker-perfil-ventana:hover .ticker-perfil-pista{animation-play-state:running}
+    .banner-pasajero{flex:none;width:100%;height:48px;margin-bottom:12px}
     .ticker-perfil-grupo{flex:none}
     .ticker-perfil-noticia{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 4px;white-space:nowrap;
       font-size:.72rem;font-weight:600;letter-spacing:.01em}
@@ -908,31 +908,10 @@
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
       <span class="mi-txt" id="txt-menu-mis-viajes">Mis viajes (En curso)</span>
     </button>
-    <div class="menu-perfil-fila">
-      <button type="button" class="menu-perfil-item" id="menu-item-perfil">
-        <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-        <span class="mi-txt">Perfil</span>
-      </button>
-      <div class="menu-perfil-ticker" id="ticker-perfil" role="region" aria-label="Boletín de movilidad de ejemplo" title="Titulares ficticios, no son avisos reales">
-        <span class="ticker-perfil-etiqueta" aria-hidden="true">DEMO</span>
-        <div class="ticker-perfil-ventana" id="ticker-perfil-noticias" tabindex="0">
-          <div class="ticker-perfil-pista">
-            <div class="ticker-perfil-grupo">
-              <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
-              <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
-              <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
-              <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
-            </div>
-          </div>
-        </div>
-        <button type="button" class="ticker-perfil-pausa" aria-controls="ticker-perfil-noticias" aria-label="Pausar noticias" title="Pausar noticias">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path class="ticker-perfil-detener" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-            <path class="ticker-perfil-reanudar" d="M5 3l8 5-8 5z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
+    <button type="button" class="menu-perfil-item" id="menu-item-perfil">
+      <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+      <span class="mi-txt">Perfil</span>
+    </button>
     <button type="button" class="menu-perfil-item" id="menu-item-historial">
       <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <span class="mi-txt">Historial de servicios</span>
@@ -1025,6 +1004,24 @@
     </div>
     <!-- NEGOCIACIÓN DE TARIFA EN VIVO (PASAJERO: CONTRAOFERTAS DE LOS CONDUCTORES) -->
     <div id="negociacion-pasajero" class="oculto"></div>
+    <div id="banner-pasajero" class="menu-perfil-ticker banner-pasajero" role="region" aria-label="Boletín de movilidad" title="Titulares ficticios, no son avisos reales">
+      <div class="ticker-perfil-ventana" tabindex="0">
+        <div class="ticker-perfil-pista">
+          <div class="ticker-perfil-grupo">
+            <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
+            <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
+            <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
+            <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
+          </div>
+          <div class="ticker-perfil-grupo" aria-hidden="true">
+            <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
+            <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
+            <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
+            <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="seccion-solicitar-pasajero">
       <h3 class="panel-title">Solicitar Viaje</h3>
       <div class="input-group">
@@ -2665,19 +2662,6 @@
     }
     $('cerrar-modal-video-servicio').addEventListener('click', cerrarModalVideoServicio);
     modalVideoServicio.addEventListener('click', (e) => { if (e.target === modalVideoServicio) cerrarModalVideoServicio(); });
-    const tickerPerfil = $('ticker-perfil');
-    const tickerPista = tickerPerfil.querySelector('.ticker-perfil-pista');
-    const tickerPausa = tickerPerfil.querySelector('.ticker-perfil-pausa');
-    // Una copia excluida de la lectura permite que el bucle siga sin saltos.
-    const tickerCopia = tickerPista.firstElementChild.cloneNode(true);
-    tickerCopia.setAttribute('aria-hidden', 'true');
-    tickerPista.appendChild(tickerCopia);
-    tickerPausa.addEventListener('click', () => {
-      const pausado = tickerPerfil.classList.toggle('pausado');
-      const texto = pausado ? 'Reanudar noticias' : 'Pausar noticias';
-      tickerPausa.setAttribute('aria-label', texto);
-      tickerPausa.title = texto;
-    });
     function abrirMenuPerfil() {
       menuPerfil.classList.remove('oculto');
       perfilSuperior.classList.add('activo');
@@ -3504,16 +3488,12 @@
           '<img class="radar-espera-logo" src="icon-192.png" alt=""></span>';
         let banner = contSolicitudes.querySelector('.radar-espera-banner');
         if (!banner) {
-          const origenTicker = document.getElementById('ticker-perfil');
+          const origenTicker = document.getElementById('banner-pasajero');
           if (origenTicker) {
             banner = origenTicker.cloneNode(true);
             banner.removeAttribute('id');
-            banner.classList.remove('pausado');
+            banner.classList.remove('banner-pasajero');
             banner.classList.add('radar-espera-banner');
-            const ventana = banner.querySelector('.ticker-perfil-ventana');
-            if (ventana) ventana.removeAttribute('id');
-            const pausa = banner.querySelector('.ticker-perfil-pausa');
-            if (pausa) pausa.remove();
             contSolicitudes.appendChild(banner);
           }
         }
