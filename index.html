@@ -121,7 +121,7 @@
       box-shadow:var(--shadow),inset 0 1px 0 var(--glass-highlight);color:var(--text-color);
       animation:panelIn .5s cubic-bezier(.2,.8,.2,1) both}
     .panel-title{color:var(--text-color);font-family:"Space Grotesk","Inter",sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
-    .panel-title::before{content:"TOPDRIVE";display:block;font-size:.62rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--deep-blue);margin-bottom:6px}
+    .panel-title::before{content:"TopDrive";display:block;font-size:.62rem;font-weight:700;letter-spacing:.34em;color:var(--deep-blue);margin-bottom:6px}
     body.dark-mode .panel-title::before{color:var(--primary-color)}
     .panel-subtitle{color:var(--muted-text);font-size:.86rem;margin-bottom:18px}
     #modal-registro,#modal-login{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:2600;width:88%;max-width:360px;
@@ -1471,6 +1471,35 @@ if (errVehiculo) {
       sessionStorage.setItem('bikar_pwa_ignorado', 'true');
       modalInstalar.classList.add('oculto');
     });
+  </script>
+  <script>
+  (function () {
+    function reemplazar(nodo) {
+      if (!nodo) return;
+      if (nodo.nodeType === 3) {
+        if (nodo.nodeValue.indexOf('TOPDRIVE') !== -1) nodo.nodeValue = nodo.nodeValue.replace(/TOPDRIVE/g, 'TopDrive');
+        return;
+      }
+      if (nodo.nodeType !== 1) return;
+      if (nodo.tagName === 'SCRIPT' || nodo.tagName === 'STYLE') return;
+      ['title', 'alt', 'aria-label', 'placeholder', 'data-titulo', 'content'].forEach(function (a) {
+        var v = nodo.getAttribute && nodo.getAttribute(a);
+        if (v && v.indexOf('TOPDRIVE') !== -1) nodo.setAttribute(a, v.replace(/TOPDRIVE/g, 'TopDrive'));
+      });
+      Array.prototype.forEach.call(nodo.childNodes, reemplazar);
+    }
+    function aplicar() {
+      reemplazar(document.body);
+      if (document.title) document.title = document.title.replace(/TOPDRIVE/g, 'TopDrive');
+    }
+    aplicar();
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') reemplazar(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, reemplazar);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
   </script>
 </body>
 </html>
