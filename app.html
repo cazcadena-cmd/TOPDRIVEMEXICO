@@ -439,6 +439,7 @@
     .radar-espera-texto{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);white-space:nowrap;
       font-size:.78rem;font-weight:900;letter-spacing:.18em;color:#fed700;
       text-shadow:0 0 12px rgba(254,215,0,.55),0 2px 8px rgba(0,0,0,.6);animation:radarEsperaTexto 1.6s ease-in-out infinite}
+    body.dark-mode .radar-espera-texto{color:#121212}
     @keyframes radarEsperaTexto{0%,100%{opacity:.55;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(-3px)}}
     @media (prefers-reduced-motion:reduce){
       .radar-espera-anillo,.radar-espera-barrido,.radar-espera-texto{animation:none}
