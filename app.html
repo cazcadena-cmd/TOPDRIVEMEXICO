@@ -436,8 +436,12 @@
     .radar-espera-logo{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);
       border-radius:16px;object-fit:cover;background:#000;
       box-shadow:0 0 0 3px rgba(254,215,0,.35),0 10px 24px rgba(0,0,0,.45)}
+    .radar-espera-texto{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);white-space:nowrap;
+      font-size:.78rem;font-weight:900;letter-spacing:.18em;color:#fed700;
+      text-shadow:0 0 12px rgba(254,215,0,.55),0 2px 8px rgba(0,0,0,.6);animation:radarEsperaTexto 1.6s ease-in-out infinite}
+    @keyframes radarEsperaTexto{0%,100%{opacity:.55;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(-3px)}}
     @media (prefers-reduced-motion:reduce){
-      .radar-espera-anillo,.radar-espera-barrido{animation:none}
+      .radar-espera-anillo,.radar-espera-barrido,.radar-espera-texto{animation:none}
       .radar-espera-anillo{opacity:.35}
     }
     /* Toast */
@@ -3494,7 +3498,8 @@
             '<span class="radar-espera-anillo dos"></span>' +
             '<span class="radar-espera-anillo tres"></span>' +
             '<span class="radar-espera-disco"><span class="radar-espera-barrido"></span>' +
-            '<img class="radar-espera-logo" src="icon-192.png" alt=""></span>';
+            '<img class="radar-espera-logo" src="icon-192.png" alt=""></span>' +
+            '<span class="radar-espera-texto">BUSCANDO SERVICIOS !!!</span>';
         }
       } else {
         uiConductor.classList.remove('conductor-radar');
