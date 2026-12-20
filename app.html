@@ -142,7 +142,7 @@
       background:var(--primary-color);animation:pulseDot 2s ease-out infinite}
     #btn-cambiar-modo.chip-usuario{cursor:default;color:var(--text-color);font-weight:700}
     /* PANELES */
-    .ui-panel{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:92%;max-width:420px;
+    .ui-panel{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:92%;max-width:420px;
       max-height:calc(92vh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
       padding:22px 20px 20px;z-index:1000;text-align:center;
       background:linear-gradient(180deg,var(--glass-bg-strong) 0%,var(--glass-bg) 100%);border:1px solid var(--glass-border);border-radius:24px;
@@ -313,7 +313,17 @@
     .servicios-leyenda{text-align:center;font-size:.72rem;color:var(--muted-text);margin-top:10px;line-height:1.35}
     /* CONDUCTOR */
     #ui-conductor{display:flex;flex-direction:column}
-    #ui-conductor .panel-title,#ui-conductor .status-text{text-align:center}
+    #ui-conductor .panel-title{display:none}
+    #ui-conductor .status-text{text-align:center}
+    #ui-conductor.conductor-radar{position:fixed;inset:0;left:0;right:0;top:0;bottom:0;transform:none;width:100%;max-width:none;max-height:none;
+      padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+      overflow:visible;animation:none;pointer-events:none}
+    #ui-conductor.conductor-radar::before{display:none}
+    #ui-conductor.conductor-radar .aviso-push{pointer-events:auto}
+    #ui-conductor.conductor-radar .radar-espera{min-height:100dvh;height:100dvh;padding:0}
+    #ui-conductor.conductor-radar .radar-espera-disco{width:210px;height:210px}
+    #ui-conductor.conductor-radar .radar-espera-anillo{animation-name:radarEsperaAnilloGrande}
+    @keyframes radarEsperaAnilloGrande{0%{width:110px;height:110px;opacity:.9}100%{width:320px;height:320px;opacity:0}}
     #contenedor-solicitudes{display:flex;flex-direction:column;gap:12px;padding:2px 2px 2px 0;transition:opacity .3s ease}
     .tarjeta-viaje{position:relative;border:1px solid var(--field-border);border-radius:20px;padding:16px 16px 16px 20px;
       background:linear-gradient(180deg,var(--field-bg),var(--glass-bg));
@@ -491,7 +501,7 @@
     .ticker-perfil-pista{animation:tickerPerfilCorrer 24s linear infinite}
     .radar-espera-banner .ticker-perfil-ventana:hover .ticker-perfil-pista,
     .banner-pasajero .ticker-perfil-ventana:hover .ticker-perfil-pista{animation-play-state:running}
-    .banner-pasajero{flex:none;width:100%;height:48px;margin-bottom:12px}
+    .banner-pasajero{position:fixed;left:0;right:0;bottom:0;width:100%;height:48px;flex:none;z-index:2900;border-radius:0;border-left:none;border-right:none}
     .ticker-perfil-grupo{flex:none}
     .ticker-perfil-noticia{display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 4px;white-space:nowrap;
       font-size:.72rem;font-weight:600;letter-spacing:.01em}
@@ -1000,24 +1010,6 @@
     </div>
     <!-- NEGOCIACIÓN DE TARIFA EN VIVO (PASAJERO: CONTRAOFERTAS DE LOS CONDUCTORES) -->
     <div id="negociacion-pasajero" class="oculto"></div>
-    <div id="banner-pasajero" class="menu-perfil-ticker banner-pasajero" role="region" aria-label="Boletín de movilidad" title="Titulares ficticios, no son avisos reales">
-      <div class="ticker-perfil-ventana" tabindex="0">
-        <div class="ticker-perfil-pista">
-          <div class="ticker-perfil-grupo">
-            <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
-            <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
-            <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
-            <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
-          </div>
-          <div class="ticker-perfil-grupo" aria-hidden="true">
-            <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
-            <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
-            <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
-            <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
-          </div>
-        </div>
-      </div>
-    </div>
     <div id="seccion-solicitar-pasajero">
       <h3 class="panel-title">Solicitar Viaje</h3>
       <div class="input-group">
@@ -1058,6 +1050,24 @@
       <button type="button" class="btn-mini oculto" id="btn-activar-push">Activar</button>
     </div>
     <div id="contenedor-solicitudes"></div>
+  </div>
+  <div id="banner-pasajero" class="menu-perfil-ticker banner-pasajero" role="region" aria-label="Boletín de movilidad" title="Titulares ficticios, no son avisos reales">
+    <div class="ticker-perfil-ventana" tabindex="0">
+      <div class="ticker-perfil-pista">
+        <div class="ticker-perfil-grupo">
+          <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
+          <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
+          <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
+          <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
+        </div>
+        <div class="ticker-perfil-grupo" aria-hidden="true">
+          <span class="ticker-perfil-noticia"><strong>Transporte</strong> Más autobuses en el corredor Norte.</span>
+          <span class="ticker-perfil-noticia"><strong>Tráfico</strong> Un carril cerrado por obras en avenida Central.</span>
+          <span class="ticker-perfil-noticia"><strong>Tarifas</strong> Plan piloto de tarifa fija nocturna.</span>
+          <span class="ticker-perfil-noticia"><strong>Retenes</strong> Jornada preventiva de revisión de documentos.</span>
+        </div>
+      </div>
+    </div>
   </div>
   <!-- MODAL CAMBIAR ORIGEN (SOLO PASAJERO) -->
   <div id="modal-origen" class="modal-origen oculto" role="dialog" aria-modal="true" aria-labelledby="modal-origen-titulo">
@@ -3468,6 +3478,7 @@
       const n = contSolicitudes.querySelectorAll('.tarjeta-viaje:not(.saliendo):not(.cancelada)').length;
       let vacio = contSolicitudes.querySelector('.cargando');
       if (!n) {
+        uiConductor.classList.add('conductor-radar');
         statusConductor.textContent = '';
         statusConductor.style.display = 'none';
         if (!vacio) {
@@ -3483,23 +3494,11 @@
             '<span class="radar-espera-disco"><span class="radar-espera-barrido"></span>' +
             '<img class="radar-espera-logo" src="icon-192.png" alt=""></span>';
         }
-        let banner = contSolicitudes.querySelector('.radar-espera-banner');
-        if (!banner) {
-          const origenTicker = document.getElementById('banner-pasajero');
-          if (origenTicker) {
-            banner = origenTicker.cloneNode(true);
-            banner.removeAttribute('id');
-            banner.classList.remove('banner-pasajero');
-            banner.classList.add('radar-espera-banner');
-            contSolicitudes.appendChild(banner);
-          }
-        }
       } else {
+        uiConductor.classList.remove('conductor-radar');
         statusConductor.style.display = '';
         statusConductor.textContent = n + ' viaje(s) de ' + etiqueta + ' disponible(s)';
         if (vacio) vacio.remove();
-        const banner = contSolicitudes.querySelector('.radar-espera-banner');
-        if (banner) banner.remove();
       }
     }
     function marcarViajeCancelado(el) {
